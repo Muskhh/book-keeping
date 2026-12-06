@@ -1,4 +1,4 @@
-var CACHE_NAME = 'jianji-pwa-v5';
+var CACHE_NAME = 'jianji-pwa-v6';
 var ASSETS = [
   './',
   './index.html',
@@ -36,11 +36,11 @@ self.addEventListener('fetch', function (e) {
   var url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  e.respondWith(
-    caches.match(req).then(function (hit) {
-      if (hit) return hit;
-      return fetch(req).then(function (res) {
-        if (res && res.status === 200 && res.type === 'basic') {
+  // 页面导航：优先从网络拿最新版本，断网才用缓存
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').indexOf('text/html') > -1) {
+    e.respondWith(
+      fetch(req).then(function (res) {
+        if (res && res.status === 200) {
           var copy = res.clone();
           caches.open(CACHE_NAME).then(function (cache) {
             cache.put(req, copy);
@@ -48,8 +48,27 @@ self.addEventListener('fetch', function (e) {
         }
         return res;
       }).catch(function () {
-        return caches.match('./');
+        return caches.match(req).then(function (hit) {
+          return hit || caches.match('./');
+        });
+      })
+    );
+    return;
+  }
+
+  // 其他资源：先用缓存，后台同步更新
+  e.respondWith(
+    caches.match(req).then(function (hit) {
+      var net = fetch(req).then(function (res) {
+        if (res && res.status === 200) {
+          var copy = res.clone();
+          caches.open(CACHE_NAME).then(function (cache) {
+            cache.put(req, copy);
+          });
+        }
+        return res;
       });
+      return hit || net;
     })
   );
 });
