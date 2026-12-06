@@ -4,10 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>简记</title>
-<meta name="theme-color" content="#EAF2F4">
-<link rel="manifest" href="./manifest.json">
-<link rel="apple-touch-icon" href="./icon-192.png">
-<link rel="icon" href="./icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1917'/%3E%3Ctext x='32' y='43' font-family='PingFang SC,Microsoft YaHei,sans-serif' font-size='30' font-weight='700' fill='%235EEAD4' text-anchor='middle'%3E%E8%AE%B0%3C/text%3E%3Crect x='14' y='50' width='36' height='4' fill='%235EEAD4'/%3E%3C/svg%3E">
 <style>  :root{
     --ink:#1C1917; --ink2:#44403C; --muted:#8A8F8C; --muted2:#6B7571;
@@ -111,7 +107,6 @@
     box-shadow:0 12px 30px rgba(31,54,48,.18), inset 0 1px 0 rgba(255,255,255,.25);
     transition:transform .12s;
     -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-  .asset-card.dragging{transition:none;opacity:.92;box-shadow:0 22px 50px rgba(31,54,48,.4);z-index:5}
   .asset-card:active{transform:scale(.985)}
   .asset-card .a-name{font-size:14px;font-weight:600;opacity:.95;display:flex;align-items:center;gap:8px}
   .asset-card .a-bal{font-size:26px;font-weight:700;letter-spacing:-.02em;margin-top:8px}
@@ -212,6 +207,10 @@
   .splash .sbar{width:120px;height:3px;background:rgba(28,25,23,.1);overflow:hidden;border-radius:999px}
   .splash .sbar i{display:block;height:100%;width:40%;background:var(--emerald);animation:load 1s ease-in-out infinite;border-radius:999px}
   @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#EAF2F4">
+<link rel="apple-touch-icon" href="icon-192.png">
+<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js");});}</script>
 </head>
 <body data-visualization-style="lifestyle-consumption">
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -503,6 +502,13 @@
     {id:'debt',label:'负债',icon:'down'}
   ];
   function assetType(id){for(var i=0;i<ASSET_TYPES.length;i++)if(ASSET_TYPES[i].id===id)return ASSET_TYPES[i];return ASSET_TYPES[0];}
+  function sortedAssets(){
+    var as=[],ds=[];
+    state.assets.forEach(function(a){(a.type==='debt'?ds:as).push(a);});
+    as.sort(function(x,y){return y.balance-x.balance;});
+    ds.sort(function(x,y){return y.balance-x.balance;});
+    return as.concat(ds);
+  }
   function pageAsset(){
     var h='<div class="top"><h1>资产</h1></div>';
     var total=0,debt=0;
@@ -517,7 +523,7 @@
       '</div></div>';
     if(state.assets.length){
       h+='<div>';
-      state.assets.forEach(function(a){
+      sortedAssets().forEach(function(a){
         var t=assetType(a.type);
         h+='<button type="button" class="asset-card '+t.id+'" data-asset="'+a.id+'">'+
           '<span class="a-deco"></span><span class="a-deco2"></span>'+
@@ -574,20 +580,11 @@
         if(!name){toast('请输入名称');return;}
         if(!(bal>=0)){toast('请输入金额');return;}
         bal=Math.round(bal*100)/100;
-        function place(item){
-          if(item.type==='debt'){state.assets.push(item);return;}
-          var idx=-1;
-          for(var i=0;i<state.assets.length;i++){if(state.assets[i].type==='debt'){idx=i;break;}}
-          if(idx<0)state.assets.push(item);else state.assets.splice(idx,0,item);
-        }
         if(r){
           r.name=name;r.balance=bal;r.type=aType;
-          var pos=state.assets.indexOf(r);
-          if(pos>-1)state.assets.splice(pos,1);
-          place(r);
           toast('已保存修改');
         }else{
-          place({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type:aType,name:name,balance:bal});
+          state.assets.push({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type:aType,name:name,balance:bal});
           toast('已添加「'+name+'」');
         }
         save();ov.remove();renderPage();
@@ -601,58 +598,6 @@
       });
     }
     bind();
-  }
-
-  function bindAssetDrag(p,cb){
-    var cards=Array.prototype.slice.call(p.querySelectorAll('.asset-card'));
-    if(!cards.length)return;
-    var timer=null,active=null,startY=0;
-    function isDebt(c){return c.classList.contains('debt');}
-    cards.forEach(function(card){
-      card.addEventListener('touchstart',function(e){
-        startY=e.touches[0].clientY;active=null;
-        timer=setTimeout(function(){
-          active=card;
-          card.classList.add('dragging');
-          if(navigator.vibrate)navigator.vibrate(30);
-          cb.onLongPress();
-        },420);
-      },{passive:true});
-      card.addEventListener('touchmove',function(e){
-        if(!active)return;
-        e.preventDefault();
-        var dy=e.touches[0].clientY-startY;
-        card.style.transform='translateY('+dy+'px)';
-        var rect=card.getBoundingClientRect();
-        var cy=rect.top+rect.height/2;
-        cards.forEach(function(o){
-          if(o===card||isDebt(o)!==isDebt(card))return;
-          var r2=o.getBoundingClientRect();
-          var oc=r2.top+r2.height/2;
-          var pos=card.compareDocumentPosition(o);
-          if(cy<oc&&(pos&Node.DOCUMENT_POSITION_FOLLOWING)){
-            o.parentNode.insertBefore(card,o);
-          }else if(cy>oc&&(pos&Node.DOCUMENT_POSITION_PRECEDING)){
-            o.parentNode.insertBefore(card,o.nextSibling);
-          }
-        });
-      },{passive:false});
-      function end(){
-        clearTimeout(timer);
-        if(!active)return;
-        active.classList.remove('dragging');
-        active.style.transform='';
-        active=null;
-        var arr=[];
-        p.querySelectorAll('.asset-card').forEach(function(c){
-          for(var i=0;i<state.assets.length;i++)if(state.assets[i].id===c.dataset.asset)arr.push(state.assets[i]);
-        });
-        state.assets=arr;save();
-        cb.onDragged();
-      }
-      card.addEventListener('touchend',end);
-      card.addEventListener('touchcancel',end);
-    });
   }
 
   function pageSet(){
@@ -748,14 +693,11 @@
       var rg=getRange();
       if(rg)drawCharts(rg,statType);
     }else if(tab==='asset'){
-      var suppressTap=false;
       p.querySelectorAll('[data-asset]').forEach(function(b){
         b.addEventListener('click',function(){
-          if(suppressTap){suppressTap=false;return;}
           openAssetSheet(b.dataset.asset);
         });
       });
-      bindAssetDrag(p,{onLongPress:function(){suppressTap=true;},onDragged:function(){suppressTap=true;}});
       var ab2=document.getElementById('addAsset');
       if(ab2)ab2.addEventListener('click',function(){openAssetSheet(null);});
     }else{
@@ -1018,11 +960,6 @@
     var sp=document.getElementById('splash');
     if(sp){sp.classList.add('hide');setTimeout(function(){sp.remove();},450);}
   },900);
-
-  /* PWA */
-  if(location.protocol==='https:'&&'serviceWorker' in navigator){
-    navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).catch(function(){});
-  }
 })();
 </script>
 </body>
