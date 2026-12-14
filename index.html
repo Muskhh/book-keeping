@@ -270,7 +270,7 @@
     {id:'i3',name:'理财',color:'#3B82C4',icon:'trending_up'},
     {id:'i4',name:'其他',color:'#8A8F98',icon:'receipt_long'}
   ];
-  var APP_VER='v26';
+  var APP_VER='v27';
   var state=load();
   var tab='home';
   var editingId=null,selCat=state.categories[0]?state.categories[0].id:null;
@@ -286,11 +286,17 @@
       if(s&&Array.isArray(s.records)&&Array.isArray(s.categories)){
         if(!Array.isArray(s.incomeCategories))s.incomeCategories=JSON.parse(JSON.stringify(DEFAULT_INCOME_CATS));
         if(!Array.isArray(s.assets))s.assets=[];
+        if(!Array.isArray(s.accSel)){
+          var nd=s.assets.filter(function(a){return a.type!=='debt';});
+          var pref=nd.filter(function(a){return a.name==='农业银行'||a.name==='现金';}).map(function(a){return a.id;});
+          if(!pref.length)pref=nd.slice(0,2).map(function(a){return a.id;});
+          s.accSel=pref;
+        }
         s.records.forEach(function(r){if(!r.type)r.type='expense';});
         return s;
       }
     }catch(e){}
-    return {records:[],categories:JSON.parse(JSON.stringify(DEFAULT_CATS)),incomeCategories:JSON.parse(JSON.stringify(DEFAULT_INCOME_CATS)),assets:[],budget:0};
+    return {records:[],categories:JSON.parse(JSON.stringify(DEFAULT_CATS)),incomeCategories:JSON.parse(JSON.stringify(DEFAULT_INCOME_CATS)),assets:[],accSel:[],budget:0};
   }
   function save(){localStorage.setItem(KEY,JSON.stringify(state));}
   function uid(){return 'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
@@ -300,6 +306,11 @@
     return {name:'其他',color:'#8A8F98'};
   }
   function catsOf(type){return type==='income'?state.incomeCategories:state.categories;}
+  function accChoices(){
+    var nd=state.assets.filter(function(a){return a.type!=='debt';});
+    var sel=Array.isArray(state.accSel)?state.accSel:[];
+    return nd.filter(function(a){return sel.indexOf(a.id)>=0;});
+  }
   function fmt(n){return (Math.round(n*100)/100).toFixed(2);}
   function pad(n){return (n<10?'0':'')+n;}
   function todayStr(){var d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
@@ -608,9 +619,12 @@
         bal=Math.round(bal*100)/100;
         if(r){
           r.name=name;r.balance=bal;r.type=aType;
+          if(aType==='debt'&&Array.isArray(state.accSel))state.accSel=state.accSel.filter(function(id){return id!==r.id;});
           toast('已保存修改');
         }else{
-          state.assets.push({id:'a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),type:aType,name:name,balance:bal});
+          var nid='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
+          state.assets.push({id:nid,type:aType,name:name,balance:bal});
+          if(aType!=='debt'&&(!Array.isArray(state.accSel)||!state.accSel.length))state.accSel=[nid];
           toast('已添加「'+name+'」');
         }
         save();ov.remove();renderPage();
@@ -619,6 +633,7 @@
       if(del)del.addEventListener('click',function(){
         confirmBox('删除「'+r.name+'」这张资产卡片？',function(){
           state.assets=state.assets.filter(function(x){return x.id!==r.id;});
+          if(Array.isArray(state.accSel))state.accSel=state.accSel.filter(function(id){return id!==r.id;});
           save();ov.remove();renderPage();toast('已删除');
         });
       });
@@ -646,6 +661,18 @@
       h+='</div>';
     });
     h+='</div><label class="f">新增收入分类</label><div class="row2"><input type="text" class="t" id="newCatInc" maxlength="6" placeholder="最多6个字"><button type="button" class="btn dark" id="addCatInc" style="width:auto;white-space:nowrap">添加</button></div></div>';
+    h+='<div class="card"><h2 class="sec">记到账户</h2>';
+    h+='<div class="muted" style="font-size:12px;margin-bottom:12px">勾选哪些资产，记一笔时就显示哪些账户选项（负债不参与）。选项跟资产同名同步，以后改了银行名称这里自动跟着变。</div>';
+    var ndAcc=state.assets.filter(function(a){return a.type!=='debt';});
+    if(!ndAcc.length){
+      h+='<div class="muted" style="font-size:13px">还没有可用资产，先到「资产」页添加。</div>';
+    }else{
+      ndAcc.forEach(function(a){
+        var on=Array.isArray(state.accSel)&&state.accSel.indexOf(a.id)>=0;
+        h+='<div class="setrow"><span class="nm">'+esc(a.name)+'</span><button type="button" class="rm" data-accsel="'+a.id+'">'+(on?'已启用':'未启用')+'</button></div>';
+      });
+    }
+    h+='</div>';
     h+='<div class="card"><h2 class="sec">数据备份</h2>';
     h+='<div class="muted" style="font-size:12px;margin-bottom:12px">数据只保存在这台设备的浏览器里，换设备前建议先导出。</div>';
     h+='<div class="row2"><button type="button" class="btn ghost" id="exportBtn" style="flex:1">导出备份</button><button type="button" class="btn ghost" id="importBtn" style="flex:1">导入备份</button></div>';
@@ -824,6 +851,15 @@
           });
         });
       });
+      p.querySelectorAll('[data-accsel]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var id=b.dataset.accsel;
+          if(!Array.isArray(state.accSel))state.accSel=[];
+          var i=state.accSel.indexOf(id);
+          if(i>=0)state.accSel.splice(i,1);else state.accSel.push(id);
+          save();renderPage();
+        });
+      });
       [['addCatExp','newCatExp','expense'],['addCatInc','newCatInc','income']].forEach(function(cfg){
         document.getElementById(cfg[0]).addEventListener('click',function(){
           var inp=document.getElementById(cfg[1]);
@@ -999,7 +1035,7 @@
     ov.className='overlay';
     var accId=r?(r.accId||null):null;
     function accRowHtml(){
-      return state.assets.filter(function(a){return a.type!=='debt';}).map(function(a){
+      return accChoices().map(function(a){
         return '<button type="button" data-acc="'+a.id+'" class="'+(accId===a.id?'sel':'')+'">'+esc(a.name)+'</button>';
       }).join('');
     }
@@ -1016,7 +1052,7 @@
     h+='<label class="f">金额</label><div class="amt-input"><span class="yen">¥</span><input type="number" id="amt" inputmode="decimal" step="0.01" min="0" placeholder="0.00" value="'+(r?r.amount:'')+'"><button type="button" class="calcbtn" data-calc="amt" aria-label="计算器">'+svgIcon('calc',18)+'</button></div>';
     h+='<label class="f">日期</label><input type="date" class="t" id="recDate" value="'+(r?r.date:todayStr())+'">';
     h+='<label class="f">分类</label><div class="catgrid" id="catGrid">'+catGridHtml()+'</div>';
-    if(state.assets.some(function(a){return a.type!=='debt';})){
+    if(accChoices().length){
       h+='<label class="f">记到账户（选了会自动加减余额）</label><div class="accrow" id="accRow">'+accRowHtml()+'</div>';
     }
     h+='<label class="f">备注（可选）</label><input type="text" class="t" id="note" maxlength="50" placeholder="例如：午餐、蛋白粉" value="'+(r?esc(r.note||''):'')+'">';
