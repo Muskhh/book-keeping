@@ -259,7 +259,7 @@
     border-radius:12px;
     box-shadow:0 16px 48px rgba(0,0,0,.2);
     padding:18px;margin:auto}
-  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
   .sheet-head b{font-size:16px;font-weight:600}
   .xbtn{width:32px;height:32px;border:none;background:rgba(28,25,23,.07);color:var(--muted2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;border-radius:12px}
   .amt-input{display:flex;align-items:baseline;gap:6px;background:rgba(255,255,255,.7);padding:14px 16px;border:1px solid var(--glass-line);border-radius:12px}
@@ -267,8 +267,8 @@
   .amt-input .yen{font-size:20px;font-weight:600;color:var(--muted)}
   .amt-input input{border:none;outline:none;background:transparent;width:100%;font-size:26px;font-weight:600;color:var(--ink);font-family:inherit}
   .amt-input input::placeholder{color:#C9CFCC}
-  .npad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px;background:rgba(255,255,255,.55);border:1px solid var(--glass-line);border-radius:14px;padding:8px}
-  .npad button{border:none;background:rgba(255,255,255,.75);border-radius:10px;padding:9px 0;font-size:17px;font-weight:600;color:var(--ink);font-family:inherit;cursor:pointer}
+  .npad{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-top:6px;background:rgba(255,255,255,.55);border:1px solid var(--glass-line);border-radius:14px;padding:6px}
+  .npad button{border:none;background:rgba(255,255,255,.75);border-radius:10px;padding:4px 0;font-size:15px;font-weight:600;color:var(--ink);font-family:inherit;cursor:pointer}
   .npad button:active{background:rgba(14,156,138,.14);color:var(--emerald)}
   .npad button.np-del{color:var(--red)}
   .accrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0;-ms-overflow-style:none;scrollbar-width:none}
@@ -381,7 +381,7 @@
     {id:'i3',name:'理财',color:'#3B82C4',icon:'trending_up'},
     {id:'i4',name:'其他',color:'#8A8F98',icon:'receipt_long'}
   ];
-  var APP_VER='v69';
+  var APP_VER='v70';
   var state=load();
   var tab='home';
   var editingId=null,selCat=state.categories[0]?state.categories[0].id:null;
@@ -1575,7 +1575,7 @@
       '<span class="at"><b>计入活动资金</b><span>勾选后这笔开销会从活动资金额度里扣减</span></span>'+
       '<span class="sw"></span></button>';
     h+='<label class="f">备注（可选）</label><input type="text" class="t" id="note" maxlength="50" placeholder="例如：午餐、蛋白粉" value="'+(r?esc(r.note||''):'')+'">';
-    h+='<div style="margin-top:18px"><button type="button" class="btn dark block" id="saveRec">'+(editingId?'保存修改':'保存')+'</button></div>';
+    h+='<div style="margin-top:12px"><button type="button" class="btn dark block" id="saveRec">'+(editingId?'保存修改':'保存')+'</button></div>';
     h+='</div>';
     ov.innerHTML=h;
     document.body.appendChild(ov);
