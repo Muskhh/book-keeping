@@ -49,23 +49,50 @@
   }
   h2.sec{font-size:14px;font-weight:600;color:var(--ink);margin-bottom:8px}
   .act-card{
-    background:linear-gradient(135deg,#4CC3A4,#2FA98C);
+    background:linear-gradient(135deg,#7FD8BE,#4FC3A1);
     border:1px solid rgba(255,255,255,.35);
     box-shadow:none;
     cursor:pointer;
+    padding:20px;
   }
-  .act-card:active{transform:scale(.985)}
-  .today-card{padding:8px 12px;margin-bottom:8px}
+  .act-card:active{transform:scale(.99)}
+  .today-card{padding:12px 16px;margin-bottom:8px}
   .btn.sm{height:36px;font-size:14px}
   .act-tag{
-    display:inline-block;padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.08em;
-    color:#fff;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+    display:inline-flex;align-items:center;gap:6px;padding:4px 11px;font-size:12px;font-weight:500;letter-spacing:.02em;
+    color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.3);border-radius:999px;
   }
+  .gear{display:flex;width:36px;height:36px;align-items:center;justify-content:center;border-radius:50%;border:none;background:transparent;color:var(--muted);cursor:pointer}
+  .gear:active{background:rgba(28,25,23,.06)}
+  .ph{font-size:13px;font-weight:600;color:var(--muted2);margin:2px 2px 8px}
+  .pnav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:14px}
+  .pnav button{display:flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--glass-line);background:rgba(255,255,255,.7);color:var(--ink2);cursor:pointer}
+  .pnav button:disabled{opacity:.3}
+  .pnav .plabel{font-size:14px;font-weight:600;color:var(--ink);min-width:160px;text-align:center;display:flex;align-items:center;justify-content:center;gap:5px;border:none;background:transparent;font-family:inherit;padding:6px 4px;border-radius:12px}
+  .pk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+  .pk-item{padding:12px 0;border-radius:12px;border:1px solid var(--glass-line);background:rgba(255,255,255,.7);font-family:inherit;font-size:14px;font-weight:500;color:var(--ink2);cursor:pointer}
+  .pk-item.sel{background:var(--emerald);color:#fff;border-color:var(--emerald);font-weight:600}
+  .quickrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0;-ms-overflow-style:none;scrollbar-width:none}
+  .quickrow::-webkit-scrollbar{display:none}
+  .quickrow button{flex:none;display:flex;align-items:center;gap:6px;padding:7px 14px 7px 8px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(28,25,23,.08);font-family:inherit;font-size:13px;font-weight:500;color:var(--ink2);cursor:pointer;transition:transform .15s}
+  .quickrow button:active{transform:scale(.96)}
+  .quickrow .qi{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:50%;flex:none}
+  .act-badge{display:inline-flex;align-items:center;padding:1px 7px;font-size:10px;font-weight:600;color:var(--emerald-dark);background:rgba(14,156,138,.08);border:1px solid rgba(14,156,138,.2);border-radius:999px;vertical-align:1px}
   .actuse{
-    display:block;width:100%;margin-top:8px;padding:10px 12px;font-family:inherit;font-size:13px;font-weight:600;
-    color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid rgba(28,25,23,.15);cursor:pointer;border-radius:12px;
+    display:flex;align-items:center;gap:12px;width:100%;margin-top:8px;padding:12px 14px;font-family:inherit;text-align:left;
+    background:rgba(255,255,255,.6);border:1px solid rgba(28,25,23,.12);border-radius:16px;cursor:pointer;transition:background .2s,border-color .2s;
   }
-  .actuse.sel{color:#fff;background:var(--emerald);border-color:var(--emerald)}
+  .actuse .ai{width:32px;height:32px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.9);border:1px solid rgba(28,25,23,.12);color:var(--muted);transition:background .2s,color .2s}
+  .actuse .at{flex:1;min-width:0;text-align:left}
+  .actuse .at b{display:block;font-size:14px;font-weight:600;color:var(--ink2)}
+  .actuse .at span{display:block;font-size:11px;color:var(--muted)}
+  .actuse .sw{position:relative;width:40px;height:22px;flex:none;border-radius:999px;background:rgba(28,25,23,.18);transition:background .2s}
+  .actuse .sw::after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .2s}
+  .actuse.sel{background:rgba(14,156,138,.08);border-color:rgba(14,156,138,.35)}
+  .actuse.sel .ai{background:var(--emerald);color:#fff;border-color:var(--emerald)}
+  .actuse.sel .at b{color:var(--emerald-dark)}
+  .actuse.sel .sw{background:var(--emerald)}
+  .actuse.sel .sw::after{left:20px}
   .bankgrid{
     display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;
   }
@@ -90,6 +117,56 @@
     color:var(--ink2);background:rgba(255,255,255,.6);border:2px solid rgba(28,25,23,.15);
   }
   .colgrid button.sel{border-color:var(--emerald);box-shadow:0 0 0 2px rgba(18,196,139,.3)}
+  /* wallet */
+  .wallet{position:relative;margin-top:14px;border-radius:22px;
+    background:linear-gradient(160deg,#3D3D40,#141416);
+    box-shadow:0 12px 26px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.14);}
+  .wallet::before{content:'';position:absolute;inset:7px;border:1.5px dashed rgba(255,255,255,.22);border-radius:16px;pointer-events:none}
+  .wcard{position:absolute;left:12px;right:12px;height:150px;perspective:1000px;cursor:pointer;transition:transform .35s ease;
+    -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+  .wcard.pull{transform:translateY(-26px) scale(1.045)}
+  .wcard.drawn{transform:translateY(-64px) rotate(-2.5deg)}
+  .wcard.drawn .wface{box-shadow:0 30px 50px rgba(0,0,0,.6)}
+  .winner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .55s ease}
+  .wcard.flip .winner{transform:rotateY(180deg)}
+  .wface{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.3);color:#fff;transition:box-shadow .35s ease}
+  .wback{transform:rotateY(180deg)}
+  .wback::before{content:'';position:absolute;inset:0;background:rgba(10,25,18,.55)}
+  .card-sheen{position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+    background:linear-gradient(115deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.06) 26%,rgba(255,255,255,0) 44%,rgba(255,255,255,0) 60%,rgba(255,255,255,.07) 80%,rgba(255,255,255,.15) 100%),
+    repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,rgba(255,255,255,0) 2px 5px);}
+  .card-motif{display:none}
+  .wcard .a-deco{position:absolute;right:-30px;bottom:-40px;width:130px;height:130px;border-radius:12px;background:rgba(255,255,255,.14)}
+  .wcard .a-deco2{position:absolute;right:40px;bottom:-70px;width:110px;height:110px;border-radius:12px;background:rgba(255,255,255,.09)}
+  .bankchip{position:absolute;left:16px;top:50px;width:34px;height:25px;border-radius:6px;
+    background:linear-gradient(145deg,#F0E0B0,#C9A85C 55%,#B3924A);
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.18),inset 0 1px 1px rgba(255,255,255,.5)}
+  .bankchip::before{content:'';position:absolute;left:0;right:0;top:8px;height:1.5px;background:rgba(0,0,0,.22)}
+  .bankchip::after{content:'';position:absolute;left:0;right:0;bottom:8px;height:1.5px;background:rgba(0,0,0,.22)}
+  .wf-name{position:absolute;left:16px;top:14px;right:110px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wf-bal{position:absolute;right:16px;top:12px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+  .wb-rows{position:absolute;left:16px;top:16px;right:16px}
+  .wb-row{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+  .wb-row span{opacity:.75}
+  .wb-edit{position:absolute;left:16px;bottom:14px;padding:8px 14px;font-family:inherit;font-size:12px;font-weight:600;color:#fff;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.4);border-radius:12px;cursor:pointer;display:flex;align-items:center;gap:6px}
+  .wtotal{position:absolute;left:20px;bottom:14px;color:rgba(255,255,255,.92);z-index:500}
+  .wtotal span{font-size:11px;opacity:.7;display:block;letter-spacing:.08em}
+  .wtotal b{font-size:20px;font-weight:800}
+  .wpocket{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:400;border-radius:0 0 22px 22px;
+    background:linear-gradient(180deg,#3A3A3D,#101012);
+    box-shadow:0 -2px 6px rgba(0,0,0,.2)}
+  .wpocket::before{content:'';position:absolute;left:5px;right:5px;top:2px;bottom:5px;
+    border:1.5px dashed rgba(255,255,255,.4);border-top:none;border-radius:0 0 18px 18px;pointer-events:none}
+  .wpocket .stl,.wpocket .str{position:absolute;top:2px;height:0;border-top:1.5px dashed rgba(255,255,255,.4);pointer-events:none}
+  .wpocket .stl{left:5px;width:calc(22% - 5px)}
+  .wpocket .str{right:5px;width:calc(22% - 5px)}
+  .wpocket .bump{position:absolute;bottom:100%;left:50%;width:56%;height:20px;
+    transform:translateX(-50%) perspective(40px) rotateX(8deg);transform-origin:center bottom;
+    background:linear-gradient(180deg,#47474A,#3A3A3D);border-radius:12px 12px 0 0;
+    box-shadow:0 -3px 8px rgba(0,0,0,.25)}
+  .wpocket .bump::before{content:'';position:absolute;left:3px;right:3px;top:2px;bottom:-2px;
+    border:1.5px dashed rgba(255,255,255,.25);border-top-width:1.5px;border-radius:10px 10px 0 0}
+  .debt-title{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;margin:16px 4px 8px}
   .muted{color:var(--muted)}
   .num{font-variant-numeric:tabular-nums}
   /* header */
@@ -114,7 +191,7 @@
   /* records */
   .rec{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--glass-line)}
   .rec:last-child{border-bottom:none}
-  .dot{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;border-radius:12px}
+  .dot{width:32px;height:32px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;border-radius:50%}
   .rec .info{flex:1;min-width:0}
   .rec .cat{font-size:15px;font-weight:500;color:var(--ink)}
   .rec .note{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -149,8 +226,8 @@
     box-shadow:0 10px 26px rgba(31,54,48,.28);
     transition:transform .12s;
     -webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-  .asset-card::before{content:'';position:absolute;right:-24px;top:-34px;width:170px;height:150px;
-    background:repeating-linear-gradient(45deg,rgba(255,255,255,.16) 0 7px,rgba(255,255,255,0) 7px 18px);
+  .asset-card::before{content:'';position:absolute;inset:0;
+    background:repeating-linear-gradient(45deg,rgba(255,255,255,.09) 0 7px,rgba(255,255,255,0) 7px 18px);
     pointer-events:none}
   .asset-card:active{transform:scale(.985)}
   .asset-card .a-chip{position:absolute;right:18px;bottom:16px;width:34px;height:25px;border-radius:12px;
@@ -173,7 +250,7 @@
     background:rgba(255,255,255,.4);border:1.5px dashed rgba(28,25,23,.2);border-radius:12px}
   .asset-add:hover{background:rgba(255,255,255,.6)}
   /* modal */
-  .overlay{position:fixed;inset:0;z-index:50;background:rgba(28,25,23,.4);display:flex;align-items:center;justify-content:center;padding:16px}
+  .overlay{position:fixed;inset:0;z-index:2000;background:rgba(28,25,23,.4);display:flex;align-items:center;justify-content:center;padding:16px}
   .sheet{width:100%;max-width:400px;max-height:86vh;overflow-y:auto;overflow-x:hidden;
     background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(255,255,255,.78));
     -webkit-backdrop-filter:blur(32px) saturate(180%);
@@ -202,17 +279,18 @@
   .calcdisp .val{font-size:26px;font-weight:700;letter-spacing:-.02em;word-break:break-all}
   .accrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0;-ms-overflow-style:none;scrollbar-width:none}
   .accrow::-webkit-scrollbar{display:none}
-  .accrow button{flex:none;border:1px solid var(--glass-line);background:rgba(255,255,255,.7);border-radius:12px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted2);cursor:pointer;font-family:inherit}
-  .accrow button.sel{background:linear-gradient(135deg,#0E9C8A,#0A7A6C);color:#fff;border-color:transparent;font-weight:600}
+  .accrow button{flex:none;display:flex;align-items:center;gap:6px;border:1px solid var(--glass-line);background:rgba(255,255,255,.7);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:500;color:var(--muted2);cursor:pointer;font-family:inherit}
+  .accrow button.sel{background:var(--ink);color:#fff;border-color:transparent;font-weight:600}
   label.f{display:block;font-size:13px;font-weight:500;color:var(--muted2);margin:10px 0 5px}
   input.t,select.t{display:block;width:100%;max-width:100%;min-width:0;padding:12px 16px;border:1px solid var(--glass-line);background:rgba(255,255,255,.7);font-size:16px;color:var(--ink);font-family:inherit;outline:none;border-radius:12px}
   input[type="date"]{-webkit-appearance:none;appearance:none;text-align:left}
   input.t:focus,select.t:focus{border-color:rgba(14,156,138,.5)}
   .catgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .catitem{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border:none;background:none;cursor:pointer;font-family:inherit}
-  .catitem .cc{width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:600;border:2px solid transparent;border-radius:12px;transition:border-color .15s,box-shadow .15s}
+  .catitem{display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 2px;border:none;background:transparent;cursor:pointer;font-family:inherit;border-radius:16px;transition:background .15s}
+  .catitem .cc{width:38px;height:38px;display:flex;align-items:center;justify-content:center;background:#EDEBE7;color:#A8A29E;border:none;border-radius:50%;transition:background .15s,color .15s}
   .catitem span.nm{font-size:11px;color:var(--muted2)}
-  .catitem.sel .cc{border-color:var(--ink);box-shadow:0 0 0 2px #fff inset}
+  .catitem.sel{background:var(--cct,transparent)}
+  .catitem.sel .cc{background:var(--cc,var(--ink));color:#fff}
   .catitem.sel span.nm{color:var(--ink);font-weight:600}
   /* calendar */
   .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
@@ -244,7 +322,7 @@
   .cat-row .v{width:96px;text-align:right;color:var(--muted2);white-space:nowrap;font-variant-numeric:tabular-nums}
   canvas{width:100%;display:block}
   /* toast */
-  .toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:70;background:rgba(28,25,23,.88);
+  .toast{position:fixed;left:50%;bottom:118px;transform:translateX(-50%);z-index:2100;background:rgba(28,25,23,.88);
     -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
     color:#fff;padding:10px 20px;font-size:13px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.2);opacity:0;pointer-events:none;transition:opacity .25s;max-width:86%}
   .toast.show{opacity:1}
@@ -272,10 +350,6 @@
   .splash .sbar{width:120px;height:3px;background:rgba(28,25,23,.1);overflow:hidden;border-radius:12px}
   .splash .sbar i{display:block;height:100%;width:40%;background:var(--emerald);animation:load 1s ease-in-out infinite;border-radius:12px}
   @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(300%)}}</style>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#EAF2F4">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script>if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("./sw.js");});var refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(refreshing)return;refreshing=true;window.location.reload();});}</script>
 </head>
 <body data-visualization-style="lifestyle-consumption">
 <div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -313,12 +387,13 @@
     {id:'i3',name:'理财',color:'#3B82C4',icon:'trending_up'},
     {id:'i4',name:'其他',color:'#8A8F98',icon:'receipt_long'}
   ];
-  var APP_VER='v39';
+  var APP_VER='v65';
   var state=load();
   var tab='home';
   var editingId=null,selCat=state.categories[0]?state.categories[0].id:null;
   var calY,calM,selDay=null;
   var range='week',rangeStart='',rangeEnd='';
+  var rangeOffset=0;
   var statType='expense';
   var drillCat=null;
   var donutGeom=null;
@@ -383,6 +458,8 @@
   }
   function svgIcon(name,size){
     var s=size||22;
+    var ALIAS={shopping_bag:'bag',favorite:'heart',local_cafe:'coffee',sports_esports:'game',phone_iphone:'phone',flight:'plane',card_giftcard:'gift',redeem:'gift',work:'briefcase',payments:'cash',settings_outlined:'settings',delete_outline:'trash',savings_outlined:'savings',more_horiz:'more_horiz'};
+    name=ALIAS[name]||name;
     var p={
       home:'<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>',
       calendar:'<rect x="3" y="5" width="18" height="16"/><path d="M8 3v4M16 3v4M3 10h18"/>',
@@ -416,7 +493,27 @@
       coffee:'<path d="M5 8.5h11v7a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 15.5z"/><path d="M16 10h2.2a2.3 2.3 0 0 1 0 4.6H16"/>',
       tv:'<rect x="3" y="6.5" width="18" height="12.5" rx="2"/><path d="M8.5 3.5 12 6.5l3.5-3"/>',
       briefcase:'<rect x="3" y="7.5" width="18" height="13" rx="2"/><path d="M9 7.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2.5M3 12.5h18"/>',
-      coin:'<circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 4 3-4M12 12.5v4M9.8 13.5h4.4M9.8 15.5h4.4"/>'
+      coin:'<circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 4 3-4M12 12.5v4M9.8 13.5h4.4M9.8 15.5h4.4"/>',
+      restaurant:'<path d="M5 3v5a2 2 0 0 0 4 0V3M7 10v11M17.5 3c-1.8 1.2-3 3.2-3 5.5s1.2 4.3 3 5.5V21"/>',
+      fitness_center:'<path d="M7 8v8M17 8v8M7 12h10M4.5 9.5v5M19.5 9.5v5"/>',
+      movie:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7.5 5l2 4M12 5l2 4M16.5 5l2 4"/>',
+      directions_bus:'<rect x="4" y="3" width="16" height="15" rx="2.5"/><path d="M4 11h16M8 21l1-3M16 21l-1-3M7.5 14.5h.01M16.5 14.5h.01"/>',
+      local_hospital:'<path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/>',
+      receipt_long:'<path d="M6 3h12v18l-2-1.5L14 21l-2-1.5L10 21l-2-1.5L6 21z"/><path d="M9 8h6M9 12h6M9 16h4"/>',
+      trending_up:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+      account_balance:'<path d="M3 9.5 12 4l9 5.5M5 10.5v6M9.5 10.5v6M14.5 10.5v6M19 10.5v6M3.5 20h17"/>',
+      paid:'<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>',
+      credit_score:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 14.5l2.5 2.5 5-5.5"/>',
+      savings:'<path d="M16 7c2 .5 3.5 2.2 3.5 4.5 0 1.5-.7 2.9-1.7 3.8l.7 3.2h-2.3l-.6-1.5h-5.2l-.6 1.5H7.5l.6-3A5.4 5.4 0 0 1 5.5 11C5.5 8 8 5.5 11.5 5.5c.9 0 1.7.1 2.4.4L16 4l-.4 2.6zM12 9.5h.01M17.5 11h.01"/>',
+      more_horiz:'<circle cx="6" cy="12" r="1.2"/><circle cx="12" cy="12" r="1.2"/><circle cx="18" cy="12" r="1.2"/>',
+      school:'<path d="M12 4 2.5 9 12 14l9.5-5z"/><path d="M6.5 11.5V16c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4.5M21.5 9v5"/>',
+      pets:'<circle cx="7" cy="9" r="1.6"/><circle cx="12" cy="7" r="1.6"/><circle cx="17" cy="9" r="1.6"/><path d="M12 11c-2.8 0-5 2-5 4.4 0 1.5 1.2 2.6 2.7 2.6.9 0 1.6-.4 2.3-.4s1.4.4 2.3.4c1.5 0 2.7-1.1 2.7-2.6C17 13 14.8 11 12 11z"/>',
+      book:'<path d="M5 19.5A2.5 2.5 0 0 1 7.5 17H19V2H7.5A2.5 2.5 0 0 0 5 4.5z"/><path d="M19 17v5H7.5A2.5 2.5 0 0 1 5 19.5"/>',
+      child_care:'<circle cx="12" cy="12" r="9"/><path d="M8.5 10h.01M15.5 10h.01M8.5 14.5c1 .8 2.2 1.2 3.5 1.2s2.5-.4 3.5-1.2"/>',
+      help_outline:'<circle cx="12" cy="12" r="8.5"/><path d="M9.8 9.5A2.3 2.3 0 0 1 12 8c1.2 0 2.2.9 2.2 2 0 1.5-2.2 1.8-2.2 3.2M12 16.5h.01"/>',
+      download:'<path d="M12 3v11M7.5 10.5 12 15l4.5-4.5M4.5 19.5h15"/>',
+      upload:'<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 19.5h15"/>',
+      label:'<path d="M4 5h12.5L21 12l-4.5 7H4z"/><path d="M8.5 12h.01"/>'
     }[name]||'';
     return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   }
@@ -452,11 +549,14 @@
   function recHtml(r,showDate){
     var c=cat(r.catId);
     var isInc=(r.type||'expense')==='income';
-    var acc=r.accId==='activity'?{name:'活动资金'}:assetById(r.accId);
-    return '<div class="rec"><div class="dot" style="background:'+c.color+'">'+esc(c.name.charAt(0))+'</div>'+
-      '<div class="info"><div class="cat">'+esc(c.name)+(acc?' · '+esc(acc.name):'')+(r.actUse?' · <span style="color:var(--emerald)">活动资金</span>':'')+'</div>'+
-      (r.note?'<div class="note">'+esc(r.note)+'</div>':'')+
-      (showDate?'<div class="note">'+esc(r.date)+'</div>':'')+'</div>'+
+    var acc=r.accId==='activity'?{name:'活动资金',icon:'savings',color:'#0E9C8A'}:assetById(r.accId);
+    var bits=[];
+    if(r.note)bits.push(esc(r.note));
+    else if(showDate)bits.push(esc(r.date));
+    if(acc)bits.push(esc(acc.name));
+    return '<div class="rec"><div class="dot" style="background:'+c.color+'1F;color:'+c.color+'">'+svgIcon(c.icon||'more_horiz',18)+'</div>'+
+      '<div class="info"><div class="cat">'+esc(c.name)+(r.actUse?' <span class="act-badge">活动资金</span>':'')+'</div>'+
+      (bits.length?'<div class="note">'+bits.join(' · ')+'</div>':'')+'</div>'+
       '<div class="money num" style="color:'+(isInc?'var(--emerald)':'var(--red)')+'">'+(isInc?'+':'-')+'¥'+fmt(r.amount)+'</div>'+
       '<div class="ops"><button type="button" class="iconbtn" data-edit="'+r.id+'" aria-label="编辑">'+svgIcon('edit',17)+'</button>'+
       '<button type="button" class="iconbtn del" data-del="'+r.id+'" aria-label="删除">'+svgIcon('trash',17)+'</button></div></div>';
@@ -484,29 +584,52 @@
     var spent=sumOnType(today,'expense');
     var income=sumOnType(today,'income');
     var h='';
+    h+='<div style="display:flex;justify-content:flex-end;margin-bottom:2px"><button type="button" class="gear" id="homeSet" aria-label="设置">'+svgIcon('settings',20)+'</button></div>';
     // activity fund card (first)
     var actSet=typeof state.activity==='number';
     var actNeg=actSet&&state.activity<0;
     h+='<div class="card act-card" id="actCard" role="button" tabindex="0" aria-label="活动资金，点按修改额度">'+
-      '<div style="display:flex;justify-content:space-between;align-items:center"><span class="act-tag">活动资金</span>'+
-      '<span class="muted" style="font-size:11px;color:rgba(255,255,255,.8)">'+(actSet?'点一下改额度':'点一下设置额度')+'</span></div>'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="act-tag">'+svgIcon('savings',14)+'活动资金</span>'+
+      '<span style="color:rgba(255,255,255,.7)">'+svgIcon('edit',18)+'</span></div>'+
       (actSet?
-        '<div class="num" style="font-size:32px;font-weight:700;letter-spacing:-.02em;margin-top:8px;color:'+(actNeg?'#FFE2DC':'#fff')+'">'+(actNeg?'-':'')+'¥'+fmt(Math.abs(state.activity))+'</div>':
-        '<div class="num" style="font-size:22px;font-weight:700;letter-spacing:-.02em;margin-top:8px;color:rgba(255,255,255,.9)">未设置</div>')+
+        '<div class="num" style="font-size:32px;font-weight:700;letter-spacing:-.02em;color:'+(actNeg?'#FFE2DC':'#fff')+'">'+(actNeg?'-':'')+'¥'+fmt(Math.abs(state.activity))+'</div>':
+        '<div style="font-size:22px;font-weight:600;letter-spacing:-.01em;color:rgba(255,255,255,.95)">未设置额度</div>'+
+        '<div style="font-size:12px;color:rgba(255,255,255,.8);margin-top:6px">点一下设置额度，记录娱乐开销更好控制</div>')+
       '</div>';
     // today card (compact)
-    h+='<div class="card today-card"><div style="display:flex;justify-content:space-between;align-items:baseline">';
-    h+='<span class="muted" style="font-size:12px">今日支出</span>';
-    h+='</div><div class="big num" style="font-size:21px;color:'+(spent>0?'var(--red)':'var(--ink)')+'">¥'+fmt(spent)+'</div>';
+    h+='<div class="card today-card"><div style="display:flex;justify-content:space-between;align-items:center">';
+    h+='<div><div class="muted" style="font-size:12px">今日支出</div>';
+    h+='<div class="big num" style="font-size:21px;font-weight:700;color:'+(spent>0?'var(--red)':'var(--ink)')+';margin-top:2px">¥'+fmt(spent)+'</div>';
     if(income>0)h+='<div class="num" style="font-size:12px;font-weight:600;color:var(--emerald);margin-top:3px">今日收入 +¥'+fmt(income)+'</div>';
-    h+='<div style="margin-top:6px"><button type="button" class="btn dark block sm" id="addBtn">'+svgIcon('plus',14)+'<span>记一笔</span></button></div>';
     h+='</div>';
-    // today records: plain rows, no heading
+    h+='<button type="button" class="btn dark sm" id="addBtn" style="width:auto;display:flex;align-items:center;gap:2px;padding:0 14px;border-radius:999px">'+svgIcon('plus',16)+'<span>记一笔</span></button>';
+    h+='</div></div>';
+    // quick record
+    if(state.categories.length||state.incomeCategories.length){
+      h+='<div style="margin-bottom:14px"><div class="ph">快捷记账</div>';
+      if(state.categories.length){
+        h+='<div class="quickrow">';
+        state.categories.forEach(function(c){
+          h+='<button type="button" data-quick="'+c.id+'" data-qtype="expense"><span class="qi" style="background:'+c.color+'1F;color:'+c.color+'">'+svgIcon(c.icon||'more_horiz',14)+'</span>'+esc(c.name)+'</button>';
+        });
+        h+='</div>';
+      }
+      if(state.incomeCategories.length){
+        h+='<div class="quickrow" style="margin-top:8px">';
+        state.incomeCategories.forEach(function(c){
+          h+='<button type="button" data-quick="'+c.id+'" data-qtype="income"><span class="qi" style="background:'+c.color+'1F;color:'+c.color+'">'+svgIcon(c.icon||'more_horiz',14)+'</span>'+esc(c.name)+'</button>';
+        });
+        h+='</div>';
+      }
+      h+='</div>';
+    }
+    // today records
     var recs=recsOn(today).slice().reverse();
+    h+='<div class="ph">今日明细</div>';
     if(recs.length){
       h+='<div class="card">'+recs.map(function(r){return recHtml(r,false);}).join('')+'</div>';
     }else{
-      h+='<div class="card"><div class="empty">今天还没记账</div></div>';
+      h+='<div class="card"><div class="empty">今天还没有消费记录</div></div>';
     }
     return h;
   }
@@ -550,14 +673,17 @@
     h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">';
     h+='<div class="seg" id="rangeSeg">'+
       '<button type="button" data-range="week" class="'+(range==='week'?'sel':'')+'">本周</button>'+
-      '<button type="button" data-range="month" class="'+(range==='month'?'sel':'')+'">本月</button></div>';
+      '<button type="button" data-range="month" class="'+(range==='month'?'sel':'')+'">本月</button>'+
+      '<button type="button" data-range="year" class="'+(range==='year'?'sel':'')+'">本年</button></div>';
     h+='<div class="seg" id="typeSeg">'+
       '<button type="button" data-type="expense" class="'+(statType==='expense'?'sel':'')+'">支出</button>'+
       '<button type="button" data-type="income" class="'+(statType==='income'?'sel':'')+'">收入</button></div>';
     h+='</div>';
     var rg=getRange();
     if(rg){
-      h+='<div class="muted" style="font-size:12px;margin-top:12px">'+rg[0]+' 至 '+rg[1]+'</div>';
+      h+='<div class="pnav"><button type="button" id="pPrev" aria-label="上一周期">'+svgIcon('left',18)+'</button>'+
+        '<button type="button" class="plabel" id="pLabel" aria-label="选择周期">'+periodLabel(rg)+'</button>'+
+        '<button type="button" id="pNext" aria-label="下一周期"'+(rangeOffset>=0?' disabled':'')+'>'+svgIcon('right',18)+'</button></div>';
       var recs=state.records.filter(function(r){return (r.type||'expense')===statType&&r.date>=rg[0]&&r.date<=rg[1];});
       var total=recs.reduce(function(a,r){return a+r.amount;},0);
       h+='<div style="text-align:center;margin-top:10px"><div class="muted" style="font-size:13px">'+(statType==='income'?'合计收入':'合计支出')+'</div>'+
@@ -580,17 +706,113 @@
     var now=new Date(),s,e;
     if(range==='week'){
       var mon=new Date(now);
-      mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+      mon.setDate(mon.getDate()-((mon.getDay()+6)%7)+rangeOffset*7);
       var sun=new Date(mon);
       sun.setDate(sun.getDate()+6);
       s=mon.getFullYear()+'-'+pad(mon.getMonth()+1)+'-'+pad(mon.getDate());
       e=sun.getFullYear()+'-'+pad(sun.getMonth()+1)+'-'+pad(sun.getDate());
     }else if(range==='month'){
-      s=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-01';
-      e=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(new Date(now.getFullYear(),now.getMonth()+1,0).getDate());
+      var base=new Date(now.getFullYear(),now.getMonth()+rangeOffset,1);
+      s=base.getFullYear()+'-'+pad(base.getMonth()+1)+'-01';
+      e=base.getFullYear()+'-'+pad(base.getMonth()+1)+'-'+pad(new Date(base.getFullYear(),base.getMonth()+1,0).getDate());
+    }else if(range==='year'){
+      var y=now.getFullYear()+rangeOffset;
+      s=y+'-01-01';e=y+'-12-31';
     }else{s=rangeStart;e=rangeEnd;}
     if(!s||!e||s>e)return null;
     return [s,e];
+  }
+  function periodLabel(rg){
+    if(range==='week'){
+      var t=rg[0].slice(5).replace('-','月')+'日 - '+rg[1].slice(5).replace('-','月')+'日';
+      return rangeOffset===0?'本周 · '+t:t;
+    }
+    if(range==='month'){
+      var t2=rg[0].slice(0,4)+'年'+parseInt(rg[0].slice(5,7),10)+'月';
+      return rangeOffset===0?'本月 · '+t2:t2;
+    }
+    if(range==='year'){
+      var t3=rg[0].slice(0,4)+'年';
+      return rangeOffset===0?'今年 · '+t3:t3;
+    }
+    return rg[0]+' 至 '+rg[1];
+  }
+  function openPeriodPicker(){
+    if(range==='week')return;
+    var ov=document.createElement('div');
+    ov.className='overlay';
+    var now=new Date();
+    var py,pm;
+    if(range==='month'){var b=new Date(now.getFullYear(),now.getMonth()+rangeOffset,1);py=b.getFullYear();pm=b.getMonth();}
+    else{py=now.getFullYear();pm=now.getMonth();}
+    function sheetHtml(){
+      var h='<div class="sheet" role="dialog" aria-label="选择周期"><div class="sheet-head"><b>'+(range==='week'?'选个日期，看那一周':range==='month'?'选择月份':'选择年份')+'</b>'+
+        '<button type="button" class="xbtn" data-close aria-label="关闭">'+svgIcon('close',16)+'</button></div>';
+      if(range==='week'){
+        h+='<div class="cal-head"><button type="button" class="iconbtn" id="pkPrev" aria-label="上个月">'+svgIcon('left',18)+'</button>'+
+          '<span style="font-size:15px;font-weight:600">'+py+'年'+(pm+1)+'月</span>'+
+          '<button type="button" class="iconbtn" id="pkNext" aria-label="下个月">'+svgIcon('right',18)+'</button></div><div class="cal-grid">';
+        WEEK.forEach(function(d){h+='<div class="dow">'+d+'</div>';});
+        var first=new Date(py,pm,1).getDay(),days=new Date(py,pm+1,0).getDate();
+        for(var i=0;i<first;i++)h+='<div></div>';
+        for(var d=1;d<=days;d++){
+          var ds=py+'-'+pad(pm+1)+'-'+pad(d);
+          h+='<button type="button" class="day" data-pday="'+ds+'"><div class="d">'+d+'</div></button>';
+        }
+        h+='</div>';
+      }else if(range==='month'){
+        h+='<div class="cal-head"><button type="button" class="iconbtn" id="pkPrev" aria-label="上一年">'+svgIcon('left',18)+'</button>'+
+          '<span style="font-size:15px;font-weight:600">'+py+'年</span>'+
+          '<button type="button" class="iconbtn" id="pkNext" aria-label="下一年">'+svgIcon('right',18)+'</button></div>';
+        h+='<div class="pk-grid">';
+        for(var m=0;m<12;m++){
+          var selm=(py===now.getFullYear()&&m===now.getMonth()&&rangeOffset===0);
+          h+='<button type="button" class="pk-item'+(selm?' sel':'')+'" data-pmonth="'+m+'">'+(m+1)+'月</button>';
+        }
+        h+='</div>';
+      }else{
+        h+='<div class="pk-grid">';
+        for(var y=now.getFullYear();y>=now.getFullYear()-11;y--){
+          var sely=(y===now.getFullYear()+rangeOffset);
+          h+='<button type="button" class="pk-item'+(sely?' sel':'')+'" data-pyear="'+y+'">'+y+'年</button>';
+        }
+        h+='</div>';
+      }
+      h+='</div>';
+      return h;
+    }
+    function bind(){
+      ov.querySelector('[data-close]').addEventListener('click',function(){ov.remove();});
+      ov.addEventListener('click',function(e){if(e.target===ov)ov.remove();});
+      var pv=ov.querySelector('#pkPrev'),nx=ov.querySelector('#pkNext');
+      if(pv)pv.addEventListener('click',function(){pm--;if(pm<0){pm=11;py--;}refresh();});
+      if(nx)nx.addEventListener('click',function(){pm++;if(pm>11){pm=0;py++;}refresh();});
+      ov.querySelectorAll('[data-pday]').forEach(function(b){
+        b.addEventListener('click',function(){
+          var pd=new Date(b.dataset.pday+'T00:00:00');
+          var mon=new Date(pd);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+          var cm=new Date();cm.setDate(cm.getDate()-((cm.getDay()+6)%7));
+          rangeOffset=Math.round((mon-cm)/86400000/7);
+          ov.remove();drillCat=null;renderPage();
+        });
+      });
+      ov.querySelectorAll('[data-pmonth]').forEach(function(b){
+        b.addEventListener('click',function(){
+          rangeOffset=(py*12+parseInt(b.dataset.pmonth,10))-(now.getFullYear()*12+now.getMonth());
+          ov.remove();drillCat=null;renderPage();
+        });
+      });
+      ov.querySelectorAll('[data-pyear]').forEach(function(b){
+        b.addEventListener('click',function(){
+          rangeOffset=parseInt(b.dataset.pyear,10)-now.getFullYear();
+          ov.remove();drillCat=null;renderPage();
+        });
+      });
+    }
+    function refresh(){ov.innerHTML=sheetHtml();bind();}
+    ov.innerHTML=sheetHtml();
+    document.body.appendChild(ov);
+    bind();
   }
 
   /* ---------- assets ---------- */
@@ -638,18 +860,52 @@
       '<div><div class="s-k">净资产</div><div class="s-v num">'+(net<0?'-':'')+'¥'+fmt(Math.abs(net))+'</div></div>'+
       '</div></div>';
     if(state.assets.length){
-      h+='<div>';
-      sortedAssets().forEach(function(a){
-        var t=assetType(a.type);
-        var bgc=(a.color&&t.id!=='debt'&&a.color!==DEFAULT_COLORS[t.id])?' style="background:linear-gradient(135deg,'+shade(a.color,1.12)+','+shade(a.color,0.74)+')"':'';
-        h+='<button type="button" class="asset-card '+t.id+'"'+bgc+' data-asset="'+a.id+'">'+
-          '<span class="a-deco"></span><span class="a-deco2"></span><span class="a-chip"></span>'+
-          '<span class="a-name">'+svgIcon(a.icon||t.icon,18)+esc(a.name)+'</span>'+
-          '<span class="a-tag">'+t.label+'</span>'+
-          '<div class="a-bal num">'+(a.type==='debt'?'-':'')+'¥'+fmt(a.balance)+'</div>'+
-          '</button>';
-      });
-      h+='</div>';
+      var assets=[],debts=[];
+      sortedAssets().forEach(function(a){(a.type==='debt'?debts:assets).push(a);});
+      if(assets.length){
+        var n=assets.length;
+        var step=n>1?Math.max(30,Math.min(58,Math.round(200/(n-1)))):0;
+        var wltH=416;
+        h+='<div class="wallet" style="height:'+wltH+'px">';
+        assets.forEach(function(a,i){
+          var t=assetType(a.type);
+          var grad=cardGrad(a,t);
+          h+='<div class="wcard" data-wcard="'+a.id+'" data-z="'+(i+1)+'" style="top:'+(i*step)+'px;z-index:'+(i+1)+'">'+
+            '<div class="winner">'+
+              '<div class="wface wfront" style="background:'+grad+'">'+
+                '<span class="card-sheen"></span>'+
+                '<span class="a-deco"></span><span class="a-deco2"></span>'+
+                '<span class="wf-name">'+svgIcon(a.icon||t.icon,17)+esc(a.name)+'</span>'+
+                '<span class="wf-bal num">¥'+fmt(a.balance)+'</span>'+
+                '<span class="bankchip"></span>'+
+              '</div>'+
+              '<div class="wface wback" style="background:'+grad+'">'+
+                '<div class="wb-rows">'+
+                  '<div class="wb-row"><span>类型</span><b>'+t.label+'</b></div>'+
+                  '<div class="wb-row"><span>余额</span><b class="num">¥'+fmt(a.balance)+'</b></div>'+
+                '</div>'+
+                '<button type="button" class="wb-edit" data-asset="'+a.id+'">'+svgIcon('edit',14)+'编辑这张卡</button>'+
+              '</div>'+
+            '</div>'+
+          '</div>';
+        });
+        h+='<div class="wpocket"><span class="bump"></span><i class="stl"></i><i class="str"></i></div>';
+        h+='<div class="wtotal"><span>总资产</span><b class="num">¥'+fmt(total)+'</b></div>';
+        h+='</div>';
+      }
+      if(debts.length){
+        h+='<div class="debt-title">负债</div>';
+        debts.forEach(function(a){
+          var t=assetType(a.type);
+          h+='<button type="button" class="asset-card debt" data-asset="'+a.id+'">'+
+            '<span class="card-sheen"></span>'+
+            '<span class="a-deco"></span><span class="a-deco2"></span>'+
+            '<span class="wf-name">'+svgIcon(a.icon||t.icon,18)+esc(a.name)+'</span>'+
+            '<span class="wf-bal num">-¥'+fmt(a.balance)+'</span>'+
+            '<span class="bankchip"></span>'+
+            '</button>';
+        });
+      }
     }else{
       h+='<div class="card"><div class="empty">还没有添加资产，点下面加一张卡片</div></div>';
     }
@@ -665,6 +921,12 @@
     var n=parseInt(hex.slice(1),16);
     var r=Math.min(255,Math.round(((n>>16)&255)*f)),g=Math.min(255,Math.round(((n>>8)&255)*f)),b=Math.min(255,Math.round((n&255)*f));
     return 'rgb('+r+','+g+','+b+')';
+  }
+  function cardGrad(a,t){
+    if(a.color&&a.color!==DEFAULT_COLORS[t.id])return 'linear-gradient(135deg,'+shade(a.color,1.12)+','+shade(a.color,0.74)+')';
+    var m={bank:['#12C48B','#047857'],cash:['#FCD34D','#F59E0B'],wechat:['#2EE59D','#03A050'],alipay:['#4F9BFF','#1D63E8'],other:['#A3AEB8','#5C6670']};
+    var c=m[t.id]||m.other;
+    return 'linear-gradient(135deg,'+c[0]+','+c[1]+')';
   }
   function openAssetSheet(editId){
     var r=null;
@@ -792,7 +1054,7 @@
     h+='<div class="card"><h2 class="sec">支出分类</h2><div id="catManageExp">';
     state.categories.forEach(function(c){
       var used=state.records.some(function(r){return (r.type||'expense')!=='income'&&r.catId===c.id;});
-      h+='<div class="setrow"><span class="nm" style="display:flex;align-items:center;gap:10px"><span class="dot" style="width:28px;height:28px;font-size:12px;background:'+c.color+'">'+esc(c.name.charAt(0))+'</span>'+esc(c.name)+'</span>';
+      h+='<div class="setrow"><span class="nm" style="display:flex;align-items:center;gap:10px"><span class="dot" style="width:28px;height:28px;background:'+c.color+'1F;color:'+c.color+'">'+svgIcon(c.icon||'more_horiz',15)+'</span>'+esc(c.name)+'</span>';
       h+='<span style="display:flex;gap:8px;align-items:center"><button type="button" class="rm" data-rn="'+c.id+'" data-ctype="expense">重命名</button>'+
         (used?'<span class="muted" style="font-size:12px">使用中</span>':'<button type="button" class="rm" data-rm="'+c.id+'" data-ctype="expense" aria-label="删除分类">删除</button>')+'</span>';
       h+='</div>';
@@ -801,7 +1063,7 @@
     h+='<div class="card"><h2 class="sec">收入分类</h2><div id="catManageInc">';
     state.incomeCategories.forEach(function(c){
       var used=state.records.some(function(r){return (r.type||'expense')==='income'&&r.catId===c.id;});
-      h+='<div class="setrow"><span class="nm" style="display:flex;align-items:center;gap:10px"><span class="dot" style="width:28px;height:28px;font-size:12px;background:'+c.color+'">'+esc(c.name.charAt(0))+'</span>'+esc(c.name)+'</span>';
+      h+='<div class="setrow"><span class="nm" style="display:flex;align-items:center;gap:10px"><span class="dot" style="width:28px;height:28px;background:'+c.color+'1F;color:'+c.color+'">'+svgIcon(c.icon||'more_horiz',15)+'</span>'+esc(c.name)+'</span>';
       h+='<span style="display:flex;gap:8px;align-items:center"><button type="button" class="rm" data-rn="'+c.id+'" data-ctype="income">重命名</button>'+
         (used?'<span class="muted" style="font-size:12px">使用中</span>':'<button type="button" class="rm" data-rm="'+c.id+'" data-ctype="income" aria-label="删除分类">删除</button>')+'</span>';
       h+='</div>';
@@ -815,7 +1077,7 @@
     }else{
       ndAcc.forEach(function(a){
         var on=Array.isArray(state.accSel)&&state.accSel.indexOf(a.id)>=0;
-        h+='<div class="setrow"><span class="nm">'+esc(a.name)+'</span><button type="button" class="rm" data-accsel="'+a.id+'">'+(on?'已启用':'未启用')+'</button></div>';
+        h+='<div class="setrow"><span class="nm" style="display:flex;align-items:center;gap:10px"><span class="dot" style="width:28px;height:28px;background:'+(a.color||'#8A8F98')+'1F;color:'+(a.color||'#8A8F98')+'">'+svgIcon(a.icon||'wallet',15)+'</span>'+esc(a.name)+'</span><button type="button" class="rm" data-accsel="'+a.id+'">'+(on?'已启用':'未启用')+'</button></div>';
       });
     }
     h+='</div>';
@@ -955,18 +1217,28 @@
       if(ab)ab.addEventListener('click',function(){openSheet(null);});
       var ac=document.getElementById('actCard');
       if(ac)ac.addEventListener('click',function(){openActivitySheet();});
+      var hs=document.getElementById('homeSet');
+      if(hs)hs.addEventListener('click',function(){switchTab('set');});
+      p.querySelectorAll('[data-quick]').forEach(function(b){
+        b.addEventListener('click',function(){openSheet(null,b.dataset.quick,b.dataset.qtype||'expense');});
+      });
       bindRecOps(p);
     }else if(tab==='stat'){
       document.getElementById('prevMonth').addEventListener('click',function(){calM--;if(calM<0){calM=11;calY--;}selDay=null;renderPage();});
       document.getElementById('nextMonth').addEventListener('click',function(){calM++;if(calM>11){calM=0;calY++;}selDay=null;renderPage();});
       document.getElementById('calTitle').addEventListener('click',openMonthPicker);
       p.querySelectorAll('[data-day]').forEach(function(b){
-        b.addEventListener('click',function(){selDay=b.dataset.day;renderPage();});
+        b.addEventListener('click',function(){selDay=(selDay===b.dataset.day)?null:b.dataset.day;renderPage();});
       });
       bindRecOps(p);
       p.querySelectorAll('#rangeSeg button').forEach(function(b){
-        b.addEventListener('click',function(){range=b.dataset.range;drillCat=null;renderPage();});
+        b.addEventListener('click',function(){range=b.dataset.range;rangeOffset=0;drillCat=null;renderPage();});
       });
+      var pv=document.getElementById('pPrev'),nx=document.getElementById('pNext');
+      if(pv)pv.addEventListener('click',function(){rangeOffset--;drillCat=null;renderPage();});
+      if(nx)nx.addEventListener('click',function(){if(rangeOffset<0)rangeOffset++;drillCat=null;renderPage();});
+      var pl=document.getElementById('pLabel');
+      if(pl)pl.addEventListener('click',openPeriodPicker);
       p.querySelectorAll('#typeSeg button').forEach(function(b){
         b.addEventListener('click',function(){statType=b.dataset.type;drillCat=null;renderPage();});
       });
@@ -987,8 +1259,61 @@
       });
     }else if(tab==='asset'){
       p.querySelectorAll('[data-asset]').forEach(function(b){
-        b.addEventListener('click',function(){
+        b.addEventListener('click',function(e){
+          e.stopPropagation();
           openAssetSheet(b.dataset.asset);
+        });
+      });
+      p.querySelectorAll('[data-wcard]').forEach(function(c){
+        var lpTimer=null,drawn=false,suppress=false,sx=0,sy=0;
+        function drawOut(){
+          if(drawn)return;
+          drawn=true;
+          try{window.getSelection().removeAllRanges();}catch(err){}
+          p.querySelectorAll('[data-wcard]').forEach(function(x){
+            if(x!==c){x.classList.remove('flip','pull');x.style.zIndex=x.dataset.z;}
+          });
+          c.classList.remove('flip','pull');
+          c.style.zIndex=1200;
+          c.classList.add('drawn');
+          if(navigator.vibrate)navigator.vibrate(8);
+        }
+        function drawBack(){
+          if(!drawn)return;
+          drawn=false;
+          c.classList.remove('drawn');
+          setTimeout(function(){if(!drawn)c.style.zIndex=c.dataset.z;},380);
+        }
+        c.addEventListener('touchstart',function(e){
+          sx=e.touches[0].clientX;sy=e.touches[0].clientY;
+          clearTimeout(lpTimer);
+          lpTimer=setTimeout(drawOut,420);
+        },{passive:true});
+        c.addEventListener('touchmove',function(e){
+          if(drawn){e.preventDefault();return;}
+          var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;
+          if(Math.abs(dx)>12||Math.abs(dy)>12){clearTimeout(lpTimer);lpTimer=null;}
+        },{passive:false});
+        c.addEventListener('touchend',function(){
+          clearTimeout(lpTimer);lpTimer=null;
+          if(drawn){suppress=true;drawBack();}
+        });
+        c.addEventListener('touchcancel',function(){
+          clearTimeout(lpTimer);lpTimer=null;
+          drawBack();
+        });
+        c.addEventListener('click',function(){
+          if(suppress){suppress=false;return;}
+          var was=c.classList.contains('flip');
+          p.querySelectorAll('[data-wcard]').forEach(function(x){
+            x.classList.remove('flip','pull');
+            x.style.zIndex=x.dataset.z;
+          });
+          if(!was){
+            c.style.zIndex=999;
+            c.classList.add('pull');
+            setTimeout(function(){c.classList.add('flip');},150);
+          }
         });
       });
       var ab2=document.getElementById('addAsset');
@@ -1112,7 +1437,7 @@
     var total=recs.reduce(function(a,r){return a+r.amount;},0);
     var byCat={};
     recs.forEach(function(r){byCat[r.catId]=(byCat[r.catId]||0)+r.amount;});
-    var entries=Object.keys(byCat).map(function(k){return {id:k,name:cat(k).name,v:byCat[k]};})
+    var entries=Object.keys(byCat).map(function(k){return {id:k,name:cat(k).name,color:cat(k).color||'#8A8F98',v:byCat[k]};})
       .sort(function(a,b){return b.v-a.v;});
     // donut
     var s=setupCanvas(donut,190),ctx=s.ctx,w=s.w,h=s.h;
@@ -1129,7 +1454,7 @@
         ctx.arc(cx,cy,R,a0,a1);
         ctx.arc(cx,cy,r,a1,a0,true);
         ctx.closePath();
-        ctx.fillStyle=PALETTE[i%PALETTE.length];
+        ctx.fillStyle=en.color;
         ctx.fill();
         a0=a1;
       });
@@ -1147,7 +1472,7 @@
     cl.innerHTML='<div class="muted" style="font-size:12px;margin:4px 0 8px">点分类可展开每一笔明细</div>'+entries.map(function(c,i){
       var pct=total>0?c.v/total*100:0;
       return '<div class="cat-row" data-dcat="'+c.id+'" role="button" tabindex="0" style="cursor:pointer"><span class="nm">'+esc(c.name)+'</span>'+
-        '<span class="bar"><i style="width:'+pct.toFixed(1)+'%;background:'+PALETTE[i%PALETTE.length]+'"></i></span>'+
+        '<span class="bar"><i style="width:'+pct.toFixed(1)+'%;background:'+c.color+'"></i></span>'+
         '<span class="v">¥'+fmt(c.v)+' · '+pct.toFixed(0)+'%</span></div>';
     }).join('');
     cl.querySelectorAll('[data-dcat]').forEach(function(row){
@@ -1155,12 +1480,36 @@
     });
     renderDrill(rg,type);
     // bars
-    var byDay={};
-    recs.forEach(function(r){byDay[r.date]=(byDay[r.date]||0)+r.amount;});
-    var data=[],d0=new Date(rg[0]+'T00:00:00'),d1=new Date(rg[1]+'T00:00:00');
-    for(var d=new Date(d0);d<=d1;d.setDate(d.getDate()+1)){
-      var ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-      data.push({label:ds.slice(5),v:byDay[ds]||0});
+    function segsOf(obj){
+      return Object.keys(obj).map(function(k){return {c:cat(k).color||'#8A8F98',v:obj[k]};})
+        .sort(function(a,b){return b.v-a.v;});
+    }
+    var data=[];
+    if(range==='year'){
+      var byMonth={},byMonthCat={};
+      recs.forEach(function(r){
+        var mk=r.date.slice(0,7);
+        byMonth[mk]=(byMonth[mk]||0)+r.amount;
+        if(!byMonthCat[mk])byMonthCat[mk]={};
+        byMonthCat[mk][r.catId]=(byMonthCat[mk][r.catId]||0)+r.amount;
+      });
+      var yy=rg[0].slice(0,4);
+      for(var m=0;m<12;m++){
+        var mk2=yy+'-'+pad(m+1);
+        data.push({label:(m+1)+'月',v:byMonth[mk2]||0,segs:byMonthCat[mk2]?segsOf(byMonthCat[mk2]):[]});
+      }
+    }else{
+      var byDay={},byDayCat={};
+      recs.forEach(function(r){
+        byDay[r.date]=(byDay[r.date]||0)+r.amount;
+        if(!byDayCat[r.date])byDayCat[r.date]={};
+        byDayCat[r.date][r.catId]=(byDayCat[r.date][r.catId]||0)+r.amount;
+      });
+      var d0=new Date(rg[0]+'T00:00:00'),d1=new Date(rg[1]+'T00:00:00');
+      for(var d=new Date(d0);d<=d1;d.setDate(d.getDate()+1)){
+        var ds=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+        data.push({label:ds.slice(5),v:byDay[ds]||0,segs:byDayCat[ds]?segsOf(byDayCat[ds]):[]});
+      }
     }
     var s2=setupCanvas(bars,170),c2=s2.ctx,W=s2.w,H=s2.h;
     c2.clearRect(0,0,W,H);
@@ -1168,19 +1517,30 @@
     if(max>0){
       var padL=4,padB=20,padT=8,chartH=H-padB-padT,n=data.length;
       var gap=n>60?0:2;
-      var bw=Math.max((W-padL*2-gap*(n-1))/n,1);
+      var slot=Math.max((W-padL*2-gap*(n-1))/n,1);
+      var bw=Math.min(slot,34);
       c2.strokeStyle='rgba(28,25,23,.08)';c2.lineWidth=1;
       c2.beginPath();c2.moveTo(0,H-padB+0.5);c2.lineTo(W,H-padB+0.5);c2.stroke();
       data.forEach(function(x,i){
         var bh=x.v/max*chartH;
-        var x0=padL+i*(bw+gap);
-        c2.fillStyle=x.v>0?'#3E7D63':'rgba(28,25,23,.06)';
-        c2.fillRect(x0,H-padB-bh,bw,bh);
+        var x0=padL+i*(slot+gap)+(slot-bw)/2;
+        if(x.v>0){
+          var y=H-padB;
+          x.segs.forEach(function(sg){
+            var sh=sg.v/x.v*bh;
+            c2.fillStyle=sg.c;
+            c2.fillRect(x0,y-sh,bw,sh);
+            y-=sh;
+          });
+        }else{
+          c2.fillStyle='rgba(28,25,23,.06)';
+          c2.fillRect(x0,H-padB-bh,bw,bh);
+        }
       });
       c2.fillStyle='#8A8F8C';c2.font='10px ui-sans-serif,system-ui,sans-serif';c2.textAlign='center';
       var step=Math.max(1,Math.ceil(n/6));
       for(var i=0;i<n;i+=step){
-        var x1=padL+i*(bw+gap)+bw/2;
+        var x1=padL+i*(slot+gap)+slot/2;
         if(x1>W-14)break;
         c2.fillText(data[i].label,x1,H-6);
       }
@@ -1236,12 +1596,13 @@
   }
 
   /* ---------- add/edit sheet ---------- */
-  function openSheet(editId){
+  function openSheet(editId,presetCat,presetType){
     editingId=editId||null;
     var r=null;
     if(editingId){for(var i=0;i<state.records.length;i++)if(state.records[i].id===editingId){r=state.records[i];break;}}
-    var sheetType=r?(r.type||'expense'):'expense';
+    var sheetType=r?(r.type||'expense'):(presetType||'expense');
     if(r){selCat=r.catId;}
+    else if(!editingId&&presetCat){selCat=presetCat;}
     else if(sheetType==='income'){selCat=state.incomeCategories[0]?state.incomeCategories[0].id:null;}
     else{selCat=state.categories[0]?state.categories[0].id:null;}
     var ov=document.createElement('div');
@@ -1250,12 +1611,12 @@
     var actUse=r?!!r.actUse:false;
     function accRowHtml(){
       return accChoices().map(function(a){
-        return '<button type="button" data-acc="'+a.id+'" class="'+(accId===a.id?'sel':'')+'">'+esc(a.name)+'</button>';
+        return '<button type="button" data-acc="'+a.id+'" class="'+(accId===a.id?'sel':'')+'">'+svgIcon(a.icon||'wallet',15)+esc(a.name)+'</button>';
       }).join('');
     }
     function catGridHtml(){
       return catsOf(sheetType).map(function(c){
-        return '<button type="button" class="catitem'+(c.id===selCat?' sel':'')+'" data-cat="'+c.id+'"><span class="cc" style="background:'+c.color+'">'+esc(c.name.charAt(0))+'</span><span class="nm">'+esc(c.name)+'</span></button>';
+        return '<button type="button" class="catitem'+(c.id===selCat?' sel':'')+'" data-cat="'+c.id+'" style="--cc:'+c.color+';--cct:'+c.color+'1A"><span class="cc">'+svgIcon(c.icon||'more_horiz',18)+'</span><span class="nm">'+esc(c.name)+'</span></button>';
       }).join('');
     }
     var h='<div class="sheet" role="dialog" aria-label="记一笔"><div class="sheet-head"><b>'+(editingId?'编辑记录':'记一笔')+'</b>'+
@@ -1269,7 +1630,10 @@
     if(accChoices().length){
       h+='<label class="f">记到账户</label><div class="accrow" id="accRow">'+accRowHtml()+'</div>';
     }
-    h+='<button type="button" id="actUseBtn" class="actuse'+(actUse?' sel':'')+'">'+(actUse?'✓ 计入活动资金':'计入活动资金')+'</button>';
+    h+='<button type="button" id="actUseBtn" class="actuse'+(actUse?' sel':'')+'">'+
+      '<span class="ai">'+svgIcon('savings',17)+'</span>'+
+      '<span class="at"><b>计入活动资金</b><span>勾选后这笔开销会从活动资金额度里扣减</span></span>'+
+      '<span class="sw"></span></button>';
     h+='<label class="f">备注（可选）</label><input type="text" class="t" id="note" maxlength="50" placeholder="例如：午餐、蛋白粉" value="'+(r?esc(r.note||''):'')+'">';
     h+='<div style="margin-top:18px"><button type="button" class="btn dark block" id="saveRec">'+(editingId?'保存修改':'保存')+'</button></div>';
     h+='</div>';
@@ -1307,7 +1671,6 @@
     abtn.addEventListener('click',function(){
       actUse=!actUse;
       abtn.classList.toggle('sel',actUse);
-      abtn.textContent=actUse?'✓ 计入活动资金':'计入活动资金';
     });
     ov.querySelector('#saveRec').addEventListener('click',function(){
       var amt=parseFloat(ov.querySelector('#amt').value);
