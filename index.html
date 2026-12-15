@@ -84,6 +84,12 @@
     cursor:pointer;border-radius:12px;
   }
   .icogrid button.sel{color:#fff;background:var(--emerald);border-color:var(--emerald)}
+  .colgrid{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .colgrid button{
+    min-width:38px;height:38px;padding:0;border-radius:12px;cursor:pointer;font-family:inherit;font-size:11px;font-weight:600;
+    color:var(--ink2);background:rgba(255,255,255,.6);border:2px solid rgba(28,25,23,.15);
+  }
+  .colgrid button.sel{border-color:var(--emerald);box-shadow:0 0 0 2px rgba(18,196,139,.3)}
   .muted{color:var(--muted)}
   .num{font-variant-numeric:tabular-nums}
   /* header */
@@ -307,7 +313,7 @@
     {id:'i3',name:'理财',color:'#3B82C4',icon:'trending_up'},
     {id:'i4',name:'其他',color:'#8A8F98',icon:'receipt_long'}
   ];
-  var APP_VER='v36';
+  var APP_VER='v39';
   var state=load();
   var tab='home';
   var editingId=null,selCat=state.categories[0]?state.categories[0].id:null;
@@ -635,7 +641,8 @@
       h+='<div>';
       sortedAssets().forEach(function(a){
         var t=assetType(a.type);
-        h+='<button type="button" class="asset-card '+t.id+'" data-asset="'+a.id+'">'+
+        var bgc=(a.color&&t.id!=='debt'&&a.color!==DEFAULT_COLORS[t.id])?' style="background:linear-gradient(135deg,'+shade(a.color,1.12)+','+shade(a.color,0.74)+')"':'';
+        h+='<button type="button" class="asset-card '+t.id+'"'+bgc+' data-asset="'+a.id+'">'+
           '<span class="a-deco"></span><span class="a-deco2"></span><span class="a-chip"></span>'+
           '<span class="a-name">'+svgIcon(a.icon||t.icon,18)+esc(a.name)+'</span>'+
           '<span class="a-tag">'+t.label+'</span>'+
@@ -652,12 +659,20 @@
   var BANKS=['工商银行','建设银行','农业银行','中国银行','交通银行','招商银行','邮储银行','中信银行','浦发银行','民生银行','兴业银行','平安银行','广发银行','华夏银行'];
   var OTHER_ICONS=['coin','star','gift','game','shop','bag','heart','plane','car','building','music','camera','phone','coffee','tv','briefcase'];
   var DEBT_ICONS=['card','building','phone','coin','wallet','cash','briefcase','shop','car','home'];
+  var ASSET_COLORS=['#12C48B','#22C55E','#4F9BFF','#06B6D4','#8B5CF6','#EC4899','#F97316','#F59E0B','#EF4444','#64748B'];
+  var DEFAULT_COLORS={bank:'#12C48B',cash:'#F59E0B',wechat:'#2EE59D',alipay:'#4F9BFF',other:'#A3AEB8'};
+  function shade(hex,f){
+    var n=parseInt(hex.slice(1),16);
+    var r=Math.min(255,Math.round(((n>>16)&255)*f)),g=Math.min(255,Math.round(((n>>8)&255)*f)),b=Math.min(255,Math.round((n&255)*f));
+    return 'rgb('+r+','+g+','+b+')';
+  }
   function openAssetSheet(editId){
     var r=null;
     if(editId){for(var i=0;i<state.assets.length;i++)if(state.assets[i].id===editId){r=state.assets[i];break;}}
     var aType=r?r.type:'bank';
     var selName=r?r.name:'';
     var selIcon=r&&r.icon?r.icon:null;
+    var selColor=(r&&r.color)||DEFAULT_COLORS[aType];
     var ov=document.createElement('div');
     ov.className='overlay';
     function body(){
@@ -689,6 +704,14 @@
         });
         h+='</div>';
       }
+      if(aType!=='debt'){
+        var cols=[DEFAULT_COLORS[aType]].concat(ASSET_COLORS.filter(function(c){return c!==DEFAULT_COLORS[aType];}));
+        h+='<label class="f">卡片颜色</label><div class="colgrid" id="colGrid">';
+        cols.forEach(function(c){
+          h+='<button type="button" class="swatch'+(selColor===c?' sel':'')+'" data-col="'+c+'" style="background:'+c+'" aria-label="颜色"></button>';
+        });
+        h+='</div>';
+      }
       h+='<label class="f" id="aBalLabel">'+(aType==='debt'?'欠款金额':'余额')+'</label><div class="amt-input"><span class="yen">¥</span><input type="number" id="aBal" inputmode="decimal" step="0.01" min="0" placeholder="0.00" value="'+(r?r.balance:'')+'"><button type="button" class="calcbtn" data-calc="aBal" aria-label="计算器">'+svgIcon('calc',18)+'</button></div>';
       h+='<div style="margin-top:18px"><button type="button" class="btn dark block" id="saveAsset">'+(r?'保存修改':'添加')+'</button></div>';
       if(r)h+='<div style="margin-top:10px"><button type="button" class="btn danger block" id="delAsset">删除这张卡片</button></div>';
@@ -704,6 +727,7 @@
         b.addEventListener('click',function(){
           if(aType===b.dataset.atype)return;
           aType=b.dataset.atype;
+          selColor=DEFAULT_COLORS[aType];
           ov.innerHTML=body();bind();
         });
       });
@@ -719,6 +743,12 @@
           ov.querySelectorAll('[data-ico]').forEach(function(x){x.classList.toggle('sel',x===b);});
         });
       });
+      ov.querySelectorAll('[data-col]').forEach(function(b){
+        b.addEventListener('click',function(){
+          selColor=b.dataset.col;
+          ov.querySelectorAll('[data-col]').forEach(function(x){x.classList.toggle('sel',x===b);});
+        });
+      });
       var sv=ov.querySelector('#saveAsset');
       if(sv)sv.addEventListener('click',function(){
         var name;
@@ -732,13 +762,14 @@
         if(!(bal>=0)){toast('请输入金额');return;}
         bal=Math.round(bal*100)/100;
         var icon=(aType==='other'||aType==='debt')?(selIcon||assetType(aType).icon):assetType(aType).icon;
+        var color=(aType==='debt')?null:selColor;
         if(r){
-          r.name=name;r.balance=bal;r.type=aType;r.icon=icon;
+          r.name=name;r.balance=bal;r.type=aType;r.icon=icon;r.color=color;
           if(aType==='debt'&&Array.isArray(state.accSel))state.accSel=state.accSel.filter(function(id){return id!==r.id;});
           toast('已保存修改');
         }else{
           var nid='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-          state.assets.push({id:nid,type:aType,name:name,balance:bal,icon:icon});
+          state.assets.push({id:nid,type:aType,name:name,balance:bal,icon:icon,color:color});
           if(aType!=='debt'&&(!Array.isArray(state.accSel)||!state.accSel.length))state.accSel=[nid];
           toast('已添加「'+name+'」');
         }
@@ -1236,9 +1267,9 @@
     h+='<label class="f">日期</label><input type="date" class="t" id="recDate" value="'+(r?r.date:todayStr())+'">';
     h+='<label class="f">分类</label><div class="catgrid" id="catGrid">'+catGridHtml()+'</div>';
     if(accChoices().length){
-      h+='<label class="f">记到账户（选了会自动加减余额）</label><div class="accrow" id="accRow">'+accRowHtml()+'</div>';
+      h+='<label class="f">记到账户</label><div class="accrow" id="accRow">'+accRowHtml()+'</div>';
     }
-    h+='<button type="button" id="actUseBtn" class="actuse'+(actUse?' sel':'')+'">'+(actUse?'✓ 计入活动资金':'计入活动资金（娱乐、放纵餐这类才勾）')+'</button>';
+    h+='<button type="button" id="actUseBtn" class="actuse'+(actUse?' sel':'')+'">'+(actUse?'✓ 计入活动资金':'计入活动资金')+'</button>';
     h+='<label class="f">备注（可选）</label><input type="text" class="t" id="note" maxlength="50" placeholder="例如：午餐、蛋白粉" value="'+(r?esc(r.note||''):'')+'">';
     h+='<div style="margin-top:18px"><button type="button" class="btn dark block" id="saveRec">'+(editingId?'保存修改':'保存')+'</button></div>';
     h+='</div>';
@@ -1276,7 +1307,7 @@
     abtn.addEventListener('click',function(){
       actUse=!actUse;
       abtn.classList.toggle('sel',actUse);
-      abtn.textContent=actUse?'✓ 计入活动资金':'计入活动资金（娱乐、放纵餐这类才勾）';
+      abtn.textContent=actUse?'✓ 计入活动资金':'计入活动资金';
     });
     ov.querySelector('#saveRec').addEventListener('click',function(){
       var amt=parseFloat(ov.querySelector('#amt').value);
