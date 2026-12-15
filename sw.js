@@ -1,4 +1,4 @@
-var CACHE_NAME = 'jianji-pwa-v21';
+var CACHE_NAME = 'jianji-pwa-v22';
 var ASSETS = [
   './',
   './index.html',

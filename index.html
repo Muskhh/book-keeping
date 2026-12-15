@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>简记</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#EAF2F4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="简记">
+<link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231C1917'/%3E%3Ctext x='32' y='43' font-family='PingFang SC,Microsoft YaHei,sans-serif' font-size='30' font-weight='700' fill='%235EEAD4' text-anchor='middle'%3E%E8%AE%B0%3C/text%3E%3Crect x='14' y='50' width='36' height='4' fill='%235EEAD4'/%3E%3C/svg%3E">
 <style>  :root{
     --ink:#1C1917; --ink2:#44403C; --muted:#8A8F8C; --muted2:#6B7571;
@@ -381,7 +387,7 @@
     {id:'i3',name:'理财',color:'#3B82C4',icon:'trending_up'},
     {id:'i4',name:'其他',color:'#8A8F98',icon:'receipt_long'}
   ];
-  var APP_VER='v71';
+  var APP_VER='v72';
   var state=load();
   var tab='home';
   var editingId=null,selCat=state.categories[0]?state.categories[0].id:null;
@@ -1667,6 +1673,7 @@
     if(sp){sp.classList.add('hide');setTimeout(function(){sp.remove();},450);}
   },900);
 })();
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}
 </script>
 </body>
 </html>
