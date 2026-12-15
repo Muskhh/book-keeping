@@ -36,7 +36,7 @@
   @keyframes drift3{from{transform:translate(0,0)}to{transform:translate(-24px,-28px)}}
   @media (prefers-reduced-motion: reduce){.bg i{animation:none}}
   .app{max-width:512px;margin:0 auto;height:100%;display:flex;flex-direction:column}
-  .page{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 14px 122px}
+  .page{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:14px 14px 122px}
   .page::-webkit-scrollbar{display:none}
   .card{
     background:linear-gradient(135deg,rgba(255,255,255,.68),rgba(255,255,255,.44));
@@ -66,6 +66,24 @@
     color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid rgba(28,25,23,.15);cursor:pointer;border-radius:12px;
   }
   .actuse.sel{color:#fff;background:var(--emerald);border-color:var(--emerald)}
+  .bankgrid{
+    display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;
+  }
+  .bankgrid button{
+    padding:10px 8px;font-family:inherit;font-size:13px;font-weight:600;
+    color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid rgba(28,25,23,.15);
+    cursor:pointer;border-radius:12px;
+  }
+  .bankgrid button.sel{color:#fff;background:var(--emerald);border-color:var(--emerald)}
+  .icogrid{
+    display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:6px;
+  }
+  .icogrid button{
+    aspect-ratio:1;display:flex;align-items:center;justify-content:center;
+    color:var(--ink2);background:rgba(255,255,255,.6);border:1px solid rgba(28,25,23,.15);
+    cursor:pointer;border-radius:12px;
+  }
+  .icogrid button.sel{color:#fff;background:var(--emerald);border-color:var(--emerald)}
   .muted{color:var(--muted)}
   .num{font-variant-numeric:tabular-nums}
   /* header */
@@ -100,21 +118,20 @@
   .iconbtn:hover{background:rgba(28,25,23,.06);color:var(--ink2)}
   .iconbtn.del:hover{background:var(--red-soft);color:var(--red)}
   .empty{padding:20px 0;text-align:center;font-size:13px;color:var(--muted)}
-  /* bottom nav: iOS pill dock, flush to bottom */
+  /* bottom nav: iOS pill dock */
   .nav{position:fixed;bottom:0;left:0;right:0;z-index:40;pointer-events:none;
-    padding:0 12px env(safe-area-inset-bottom)}
+    padding:0 12px calc(10px + env(safe-area-inset-bottom))}
   .nav-inner{max-width:480px;margin:0 auto;pointer-events:auto;display:flex;justify-content:space-around;align-items:stretch;
-    padding:8px 12px;
+    padding:8px 14px;
     background:rgba(255,255,255,.78);
     -webkit-backdrop-filter:blur(28px) saturate(180%);
     backdrop-filter:blur(28px) saturate(180%);
     border:1px solid rgba(255,255,255,.7);
-    border-radius:28px 28px 0 0;
+    border-radius:32px;
     box-shadow:0 -6px 24px rgba(31,54,48,.10)}
-  .nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 4px 6px;border:none;background:none;cursor:pointer;color:var(--muted);font-family:inherit;font-size:11px;border-radius:16px;transition:transform .1s}
-  .nav button:active{transform:scale(.95)}
-  .nav button.sel{color:var(--ink);font-weight:600}
-  .nav .ic{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:50%;
+  .nav button{flex:1;display:flex;align-items:center;justify-content:center;padding:4px 0;border:none;background:none;cursor:pointer;border-radius:50%;transition:transform .1s}
+  .nav button:active{transform:scale(.93)}
+  .nav .ic{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;
     background:rgba(28,25,23,.07);color:var(--muted);transition:background .2s,color .2s}
   .nav button.sel .ic{background:linear-gradient(135deg,#2BA896,#0E9C8A);color:#fff}
   /* assets */
@@ -290,7 +307,7 @@
     {id:'i3',name:'理财',color:'#3B82C4',icon:'trending_up'},
     {id:'i4',name:'其他',color:'#8A8F98',icon:'receipt_long'}
   ];
-  var APP_VER='v34';
+  var APP_VER='v36';
   var state=load();
   var tab='home';
   var editingId=null,selCat=state.categories[0]?state.categories[0].id:null;
@@ -377,7 +394,23 @@
       chat:'<path d="M10 4.5c-3.6 0-6.5 2.4-6.5 5.4 0 1.7.9 3.2 2.4 4.2L5.3 17l3-1.4c.6.1 1.1.2 1.7.2 3.6 0 6.5-2.4 6.5-5.4S13.6 4.5 10 4.5z"/><path d="M14.5 10.5c2.8.3 5 2.2 5 4.6 0 1.3-.7 2.5-1.8 3.3l.5 2-2.4-1.2c-.5.1-1 .2-1.5.2-1.6 0-3-.5-4.1-1.4"/>',
       down:'<path d="M4 7l6 6 3-3 7 7"/><path d="M20 12v5h-5"/>',
       calc:'<rect x="4" y="2.5" width="16" height="19" rx="2.5"/><path d="M8 6.5h8M8 11.5h.01M12 11.5h.01M16 11.5h.01M8 15.5h.01M12 15.5h.01M16 15.5h.01M8 19h8"/>',
-      plus:'<path d="M12 5v14M5 12h14"/>'
+      plus:'<path d="M12 5v14M5 12h14"/>',
+      star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/>',
+      gift:'<rect x="3.5" y="8" width="17" height="4"/><rect x="5" y="12" width="14" height="8.5"/><path d="M12 8v12.5M12 8c-1.5 0-4-.7-4-2.7C8 3.6 10.5 4 12 8zM12 8c1.5 0 4-.7 4-2.7C16 3.6 13.5 4 12 8z"/>',
+      game:'<rect x="2.5" y="7" width="19" height="10.5" rx="4"/><path d="M8 10.5v3.5M6.2 12.2h3.6M15.5 11h.01M17.8 13.3h.01"/>',
+      shop:'<path d="M4 9.5 5.5 4h13L20 9.5M4 9.5h16M4 9.5V20h16V9.5M9.5 20v-5.5h5V20"/>',
+      bag:'<path d="M5.5 8h13l-1 12.5h-11z"/><path d="M9 10.5V6.8a3 3 0 0 1 6 0v3.7"/>',
+      heart:'<path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/>',
+      plane:'<path d="M3 11.5 21 4l-6 16-3.5-6.5z"/><path d="M11.5 13.5 21 4"/>',
+      car:'<path d="M4 16.5 5.5 10h13L20 16.5M4 16.5h16v3h-3M4 16.5v3h3"/>',
+      building:'<rect x="4.5" y="3.5" width="15" height="17"/><path d="M8.5 7.5h2M13.5 7.5h2M8.5 11h2M13.5 11h2M10 20.5v-4h4v4"/>',
+      music:'<path d="M9 18.5V5.5l10-2v13"/><circle cx="6.8" cy="18.5" r="2.3"/><circle cx="16.8" cy="16.5" r="2.3"/>',
+      camera:'<rect x="3" y="7" width="18" height="13" rx="2.5"/><path d="M8.5 7 10 4.5h4L15.5 7"/><circle cx="12" cy="13.2" r="3.2"/>',
+      phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+      coffee:'<path d="M5 8.5h11v7a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 15.5z"/><path d="M16 10h2.2a2.3 2.3 0 0 1 0 4.6H16"/>',
+      tv:'<rect x="3" y="6.5" width="18" height="12.5" rx="2"/><path d="M8.5 3.5 12 6.5l3.5-3"/>',
+      briefcase:'<rect x="3" y="7.5" width="18" height="13" rx="2"/><path d="M9 7.5V5a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 5v2.5M3 12.5h18"/>',
+      coin:'<circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 4 3-4M12 12.5v4M9.8 13.5h4.4M9.8 15.5h4.4"/>'
     }[name]||'';
     return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>';
   }
@@ -386,7 +419,7 @@
   var TABS=[{id:'home',label:'首页',icon:'home'},{id:'stat',label:'统计',icon:'chart'},{id:'asset',label:'资产',icon:'wallet'},{id:'set',label:'设置',icon:'settings'}];
   function renderNav(){
     document.getElementById('nav').innerHTML=TABS.map(function(t){
-      return '<button type="button" class="'+(tab===t.id?'sel':'')+'" data-tab="'+t.id+'"><span class="ic">'+svgIcon(t.icon,20)+'</span>'+t.label+'</button>';
+      return '<button type="button" class="'+(tab===t.id?'sel':'')+'" data-tab="'+t.id+'" aria-label="'+t.label+'"><span class="ic">'+svgIcon(t.icon,22)+'</span></button>';
     }).join('');
     document.querySelectorAll('#nav button').forEach(function(b){
       b.addEventListener('click',function(){switchTab(b.dataset.tab);});
@@ -444,10 +477,7 @@
     var today=todayStr();
     var spent=sumOnType(today,'expense');
     var income=sumOnType(today,'income');
-    var d=new Date();
-    var dateStr=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日 周'+WEEK[d.getDay()];
     var h='';
-    h+='<div class="top"><div class="date">'+dateStr+'</div><h1>简记</h1></div>';
     // activity fund card (first)
     var actSet=typeof state.activity==='number';
     var actNeg=actSet&&state.activity<0;
@@ -509,7 +539,7 @@
   }
 
   function pageStat(){
-    var h='<div class="top"><h1>统计</h1></div>';
+    var h='';
     h+=calCard();
     h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">';
     h+='<div class="seg" id="rangeSeg">'+
@@ -590,7 +620,7 @@
     return as.concat(ds);
   }
   function pageAsset(){
-    var h='<div class="top"><h1>资产</h1></div>';
+    var h='';
     var total=0,debt=0;
     state.assets.forEach(function(a){
       if(a.type==='debt')debt+=a.balance;else total+=a.balance;
@@ -607,7 +637,7 @@
         var t=assetType(a.type);
         h+='<button type="button" class="asset-card '+t.id+'" data-asset="'+a.id+'">'+
           '<span class="a-deco"></span><span class="a-deco2"></span><span class="a-chip"></span>'+
-          '<span class="a-name">'+svgIcon(t.icon,18)+esc(a.name)+'</span>'+
+          '<span class="a-name">'+svgIcon(a.icon||t.icon,18)+esc(a.name)+'</span>'+
           '<span class="a-tag">'+t.label+'</span>'+
           '<div class="a-bal num">'+(a.type==='debt'?'-':'')+'¥'+fmt(a.balance)+'</div>'+
           '</button>';
@@ -619,10 +649,15 @@
     h+='<button type="button" class="asset-add" id="addAsset">'+svgIcon('plus',16)+'添加资产</button>';
     return h;
   }
+  var BANKS=['工商银行','建设银行','农业银行','中国银行','交通银行','招商银行','邮储银行','中信银行','浦发银行','民生银行','兴业银行','平安银行','广发银行','华夏银行'];
+  var OTHER_ICONS=['coin','star','gift','game','shop','bag','heart','plane','car','building','music','camera','phone','coffee','tv','briefcase'];
+  var DEBT_ICONS=['card','building','phone','coin','wallet','cash','briefcase','shop','car','home'];
   function openAssetSheet(editId){
     var r=null;
     if(editId){for(var i=0;i<state.assets.length;i++)if(state.assets[i].id===editId){r=state.assets[i];break;}}
     var aType=r?r.type:'bank';
+    var selName=r?r.name:'';
+    var selIcon=r&&r.icon?r.icon:null;
     var ov=document.createElement('div');
     ov.className='overlay';
     function body(){
@@ -633,7 +668,27 @@
         h+='<button type="button" data-atype="'+t.id+'" style="padding:8px 4px;white-space:nowrap" class="'+(aType===t.id?'sel':'')+'">'+t.label+'</button>';
       });
       h+='</div>';
-      h+='<label class="f">名称</label><input type="text" class="t" id="aName" maxlength="12" placeholder="例如：农业银行、微信零钱" value="'+(r?esc(r.name):'')+'">';
+      if(aType==='bank'){
+        h+='<label class="f">选择银行</label><div class="bankgrid" id="bankGrid">';
+        BANKS.forEach(function(bn){
+          h+='<button type="button" data-bank="'+bn+'" class="'+(selName===bn?'sel':'')+'">'+bn+'</button>';
+        });
+        h+='</div>';
+      }else if(aType==='other'){
+        h+='<label class="f">名称</label><input type="text" class="t" id="aName" maxlength="12" placeholder="例如：抖音钱包" value="'+(r?esc(r.name):'')+'">';
+        h+='<label class="f">选个图标</label><div class="icogrid" id="icoGrid">';
+        OTHER_ICONS.forEach(function(ic){
+          h+='<button type="button" data-ico="'+ic+'" class="'+(selIcon===ic?'sel':'')+'" aria-label="图标">'+svgIcon(ic,20)+'</button>';
+        });
+        h+='</div>';
+      }else if(aType==='debt'){
+        h+='<label class="f">名称</label><input type="text" class="t" id="aName" maxlength="12" placeholder="例如：某网贷平台" value="'+(r?esc(r.name):'')+'">';
+        h+='<label class="f">选个图标</label><div class="icogrid" id="icoGrid">';
+        DEBT_ICONS.forEach(function(ic){
+          h+='<button type="button" data-ico="'+ic+'" class="'+(selIcon===ic?'sel':'')+'" aria-label="图标">'+svgIcon(ic,20)+'</button>';
+        });
+        h+='</div>';
+      }
       h+='<label class="f" id="aBalLabel">'+(aType==='debt'?'欠款金额':'余额')+'</label><div class="amt-input"><span class="yen">¥</span><input type="number" id="aBal" inputmode="decimal" step="0.01" min="0" placeholder="0.00" value="'+(r?r.balance:'')+'"><button type="button" class="calcbtn" data-calc="aBal" aria-label="计算器">'+svgIcon('calc',18)+'</button></div>';
       h+='<div style="margin-top:18px"><button type="button" class="btn dark block" id="saveAsset">'+(r?'保存修改':'添加')+'</button></div>';
       if(r)h+='<div style="margin-top:10px"><button type="button" class="btn danger block" id="delAsset">删除这张卡片</button></div>';
@@ -649,24 +704,41 @@
         b.addEventListener('click',function(){
           if(aType===b.dataset.atype)return;
           aType=b.dataset.atype;
-          ov.querySelectorAll('[data-atype]').forEach(function(x){x.classList.toggle('sel',x===b);});
-          ov.querySelector('#aBalLabel').textContent=(aType==='debt'?'欠款金额':'余额');
+          ov.innerHTML=body();bind();
+        });
+      });
+      ov.querySelectorAll('[data-bank]').forEach(function(b){
+        b.addEventListener('click',function(){
+          selName=b.dataset.bank;
+          ov.querySelectorAll('[data-bank]').forEach(function(x){x.classList.toggle('sel',x===b);});
+        });
+      });
+      ov.querySelectorAll('[data-ico]').forEach(function(b){
+        b.addEventListener('click',function(){
+          selIcon=b.dataset.ico;
+          ov.querySelectorAll('[data-ico]').forEach(function(x){x.classList.toggle('sel',x===b);});
         });
       });
       var sv=ov.querySelector('#saveAsset');
       if(sv)sv.addEventListener('click',function(){
-        var name=ov.querySelector('#aName').value.trim();
+        var name;
+        if(aType==='bank')name=selName;
+        else if(aType==='cash')name='现金';
+        else if(aType==='wechat')name='微信';
+        else if(aType==='alipay')name='支付宝';
+        else name=ov.querySelector('#aName').value.trim();
+        if(!name){toast(aType==='bank'?'请选择银行':'请输入名称');return;}
         var bal=parseFloat(ov.querySelector('#aBal').value);
-        if(!name){toast('请输入名称');return;}
         if(!(bal>=0)){toast('请输入金额');return;}
         bal=Math.round(bal*100)/100;
+        var icon=(aType==='other'||aType==='debt')?(selIcon||assetType(aType).icon):assetType(aType).icon;
         if(r){
-          r.name=name;r.balance=bal;r.type=aType;
+          r.name=name;r.balance=bal;r.type=aType;r.icon=icon;
           if(aType==='debt'&&Array.isArray(state.accSel))state.accSel=state.accSel.filter(function(id){return id!==r.id;});
           toast('已保存修改');
         }else{
           var nid='a'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
-          state.assets.push({id:nid,type:aType,name:name,balance:bal});
+          state.assets.push({id:nid,type:aType,name:name,balance:bal,icon:icon});
           if(aType!=='debt'&&(!Array.isArray(state.accSel)||!state.accSel.length))state.accSel=[nid];
           toast('已添加「'+name+'」');
         }
@@ -685,7 +757,7 @@
   }
 
   function pageSet(){
-    var h='<div class="top"><h1>设置</h1></div>';
+    var h='';
     h+='<div class="card"><h2 class="sec">支出分类</h2><div id="catManageExp">';
     state.categories.forEach(function(c){
       var used=state.records.some(function(r){return (r.type||'expense')!=='income'&&r.catId===c.id;});
