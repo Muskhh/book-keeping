@@ -387,7 +387,7 @@
     {id:'i3',name:'理财',color:'#3B82C4',icon:'trending_up'},
     {id:'i4',name:'其他',color:'#8A8F98',icon:'receipt_long'}
   ];
-  var APP_VER='v72';
+  var APP_VER='v73';
   var state=load();
   var tab='home';
   var editingId=null,selCat=state.categories[0]?state.categories[0].id:null;
@@ -1576,10 +1576,10 @@
     if(accChoices().length){
       h+='<label class="f">记到账户</label><div class="accrow" id="accRow">'+accRowHtml()+'</div>';
     }
-    h+='<button type="button" id="actUseBtn" class="actuse'+(actUse?' sel':'')+'">'+
+    h+='<div id="actUseWrap"'+(sheetType==='income'?' style="display:none"':'')+'><button type="button" id="actUseBtn" class="actuse'+(actUse?' sel':'')+'">'+
       '<span class="ai">'+svgIcon('savings',17)+'</span>'+
       '<span class="at"><b>计入活动资金</b><span>勾选后这笔开销会从活动资金额度里扣减</span></span>'+
-      '<span class="sw"></span></button>';
+      '<span class="sw"></span></button></div>';
     h+='<label class="f">备注（可选）</label><input type="text" class="t" id="note" maxlength="50" placeholder="例如：午餐、蛋白粉" value="'+(r?esc(r.note||''):'')+'">';
     h+='<div style="margin-top:10px"><button type="button" class="btn dark block" id="saveRec" style="height:42px">'+(editingId?'保存修改':'保存')+'</button></div>';
     h+='</div>';
@@ -1596,6 +1596,9 @@
         selCat=cs[0]?cs[0].id:null;
         ov.querySelector('#catGrid').innerHTML=catGridHtml();
         bindCats();
+        var aw=ov.querySelector('#actUseWrap');
+        if(aw)aw.style.display=(sheetType==='income')?'none':'';
+        if(sheetType==='income')actUse=false;
       });
     });
     function bindCats(){
